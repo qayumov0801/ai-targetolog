@@ -610,11 +610,15 @@ var FB_ACC_KEY = 'ait_fb_acc';
 // Server uxlab qolgan bo'lsa — sahifa ochilishi bilan uyg'otamiz (birinchi so'rov tez bo'lsin)
 try { fetch((location.hostname === 'localhost' || location.hostname === '127.0.0.1' ? 'http://localhost:3001/api' : 'https://ai-targetolog.onrender.com/api') + '/health').catch(function() {}); } catch (e) {}
 // Facebook tokeni 1–2 soatda eskiradi — agent so'rovidan oldin yangisini olamiz
+function watchTokenRefresh() {
+  try { var last = +localStorage.getItem('ait_watch_tok') || 0; if (!last || Date.now() - last < 20 * 3600 * 1000 || !state.fbToken || !localStorage.getItem(TOKEN_KEY)) return;
+    localStorage.setItem('ait_watch_tok', String(Date.now())); apiCall('POST', '/watch/token', { fbToken: state.fbToken }).catch(function() {}); } catch (e) {}
+}
 function fbFreshToken() {
   return new Promise(function(resolve) {
     if (typeof FB === 'undefined' || !FB_READY) return resolve(state.fbToken);
     var done = false; setTimeout(function() { if (!done) { done = true; resolve(state.fbToken); } }, 4000);
-    try { FB.getLoginStatus(function(r) { if (done) return; done = true; if (r && r.authResponse && r.authResponse.accessToken) state.fbToken = r.authResponse.accessToken; resolve(state.fbToken); }, true); }
+    try { FB.getLoginStatus(function(r) { if (done) return; done = true; if (r && r.authResponse && r.authResponse.accessToken) { state.fbToken = r.authResponse.accessToken; watchTokenRefresh(); } resolve(state.fbToken); }, true); }
     catch (e) { done = true; resolve(state.fbToken); }
   });
 }
@@ -1117,6 +1121,7 @@ function agentTools() {
     '<button style="' + AG_BTN + 'background:#0984e3;color:#fff;text-align:left" onclick="agentTextForm()">✏️ Matnni almashtirish — masalan 30% → 25%, «...гача» kabi muddatli gaplarni olib tashlash</button>' +
     '<button style="' + AG_BTN + 'background:#e17055;color:#fff;text-align:left" onclick="agentBudgetForm()">💵 Budjetni tekislash — faol lid kampaniyalaridagi har guruhga bir xil kunlik budjet</button>' +
     '<button style="' + AG_BTN + 'background:#00b894;color:#fff;text-align:left" onclick="agentVideosForm()">🎬 Videolardan reklama — kutubxonadagi raqamli videolar (283–302) → har guruhga N ta, «Vid 283» nomi bilan</button>' +
+    '<button style="' + AG_BTN + 'background:#fdcb6e;color:#222;text-align:left" onclick="agentWatch()">⏰ 4-kun kuzatuvi — yangi kampaniyalar hisoboti Telegram/email\'ga avtomatik</button>' +
     '<button style="' + AG_BTN + 'background:#6c5ce7;color:#fff;text-align:left" onclick="agentReportForm()">📊 Lid hisoboti — kunlik eng ko\'p / eng kam / o\'rtacha, lid narxi</button>' +
     '<button style="' + AG_BTN + 'background:#6c5ce7;color:#fff;text-align:left" onclick="agentActivityForm()">🕓 O\'zgarishlar tarixi — kim, qachon, nimani o\'zgartirdi</button>' +
     '<button style="' + AG_BTN + 'background:#d63031;color:#fff;text-align:left" onclick="agentRejected()">🚫 Rad etilgan reklamalar — sabab va tuzatish</button>' +
@@ -1369,6 +1374,44 @@ async function agentRelatedApply() {
   agentModal('<b>⏳ Tozalanmoqda...</b>');
   var r = await agCall('/agent/related-apply', { planId: agentState.rel.planId, adIds: ids }); if (!r) return;
   agentModal(agHead('✅ ' + r.cleaned + ' ta reklama tozalandi (' + r.removed + ' ta video)') + (r.errors.length ? '<div style="color:#fdcb6e;font-size:13px">' + r.errors.map(esc).join('<br>') + '</div>' : '') + '<div style="margin:6px 0">' + esc(r.note) + '</div>' + agBack());
+}
+// ===== 4-KUN KUZATUVI =====
+async function agentWatch() {
+  agentModal('<b>⏳ Kuzatuv sozlamalari o\'qilmoqda...</b>');
+  try { await fbFreshToken();
+    var w = await apiCall('GET', '/watch'); var a = await apiCall('POST', '/watch/accounts', { fbToken: state.fbToken }); agentState.watch = w; agentState.watchAcc = a.accounts;
+    if (w.secretOk && !w.tokenOk) { try { await apiCall('POST', '/watch/token', { fbToken: state.fbToken }); w = await apiCall('GET', '/watch'); agentState.watch = w; } catch (e) {} }
+    agentWatchRender();
+  } catch (e) { agErr(e, 'agentTools'); }
+}
+function agentWatchRender() {
+  var w = agentState.watch, acc = agentState.watchAcc || [], c = w.cfg || {};
+  var st = function(ok, y, n) { return ok ? '✅ ' + y : '❌ ' + n; };
+  agentModal(agHead('⏰ 4-kun kuzatuvi') +
+    '<div style="opacity:.75;margin:6px 0 10px;font-size:13px">Belgilangan akkauntlarda yangi yoqilgan kampaniyalar o\'zi topiladi. <b>' + (c.days || 4) + '-kuni soat ' + (c.hour || 20) + ':00</b> da (Toshkent) "bugun 23:59 dan keyin ' + (c.days || 4) + ' kun to\'ladi" deb, yoqilgan kundan beri har bir kampaniya va guruh qanday ishlagani — lid narxi oshyaptimi, o\'ynayaptimi yoki arzonlashyaptimi — hisobot yuboriladi. Sayt yopiq bo\'lsa ham ishlaydi.</div>' +
+    '<div style="font-size:13px;background:#0f1115;border-radius:8px;padding:8px">' + st(w.secretOk, 'Server sozlangan', 'Serverda FB_APP_SECRET yo\'q (Render → Environment)') + '<br>' +
+    st(w.tokenOk, 'Facebook ruxsati saqlangan' + (w.tokenExp ? ' (' + esc(String(w.tokenExp).slice(0, 10)) + ' gacha)' : ''), 'Facebook ruxsati saqlanmagan') + '<br>' +
+    (c.tgChatId ? '✅ Telegram ulangan' : (w.tgOk ? '⚪ Telegram ulanmagan — <a href="#" onclick="agentTgLink();return false">ulash</a>' : '⚪ Telegram bot sozlanmagan — hisobot email\'ga: ' + esc(c.email || w.email || '—'))) + '<span id="w-tg"></span></div>' +
+    '<b style="display:block;margin-top:10px">Kuzatiladigan akkauntlar</b><div style="max-height:200px;overflow:auto">' + acc.map(function(x) { return '<label style="display:block;font-size:13px"><input type="checkbox" class="w-acc" value="' + esc(x.id) + '"' + ((c.accounts || []).indexOf(x.id) >= 0 ? ' checked' : '') + '> ' + esc(x.name) + '</label>'; }).join('') + '</div>' +
+    '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px"><label style="font-size:13px">Necha kunda<br><input id="w-days" type="number" min="2" max="14" value="' + (c.days || 4) + '" style="' + AG_INP + 'width:90px"></label><label style="font-size:13px">Soat<br><input id="w-hour" type="number" min="0" max="23" value="' + (c.hour != null ? c.hour : 20) + '" style="' + AG_INP + 'width:90px"></label><label style="font-size:13px;flex:1">Email (zaxira)<br><input id="w-email" style="' + AG_INP + '" value="' + esc(c.email || w.email || '') + '"></label></div>' +
+    '<label style="display:block;margin-top:8px"><input type="checkbox" id="w-on"' + (c.enabled ? ' checked' : '') + '> <b>Kuzatuv yoqilgan</b></label>' +
+    '<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">' + agBtn('💾 Saqlash', 'agentWatchSave()', '#00b894') + agBack() + '</div>' +
+    (w.items && w.items.length ? '<b style="display:block;margin-top:12px">Kuzatuvdagi kampaniyalar</b>' + w.items.map(function(i, k) { return '<div style="font-size:13px;border-bottom:1px solid #2c2f37;padding:4px 0">' + esc(i.name || i.campaign_id) + ' · yoqilgan ' + esc(i.start_day) + ' · hisobot: <b>' + esc(i.notifyAt) + '</b> · ' + ({ watch: '⏳ kutilmoqda', sent: '✅ yuborildi', failed: '❌ yuborilmadi', missed: '⚪ o\'tib ketdi' }[i.status] || esc(i.status)) + ' · <a href="#" onclick="agentWatchTest(' + k + ');return false">hozir ko\'rish</a></div>'; }).join('') : '<div style="font-size:12px;opacity:.6;margin-top:10px">Hozircha kuzatuvda kampaniya yo\'q — saqlagandan keyin bir necha daqiqada topiladi.</div>') + '<pre id="w-prev" style="white-space:pre-wrap;font-size:12px;margin-top:8px"></pre>');
+}
+async function agentWatchSave() {
+  var acc = []; document.querySelectorAll('.w-acc:checked').forEach(function(x) { acc.push(x.value); });
+  var b = { enabled: !!(document.getElementById('w-on') || {}).checked, accounts: acc, days: agVal('w-days'), hour: agVal('w-hour'), email: agVal('w-email') };
+  try { await fbFreshToken(); if (b.enabled) await apiCall('POST', '/watch/token', { fbToken: state.fbToken }); await apiCall('PUT', '/watch', b); showToast('✅ Saqlandi'); localStorage.setItem('ait_watch_tok', String(Date.now())); agentWatch(); } catch (e) { showToast(e.message, 'warning'); }
+}
+async function agentTgLink() {
+  try { var r = await apiCall('POST', '/watch/tg-link', {}); var el = document.getElementById('w-tg');
+    el.innerHTML = '<br>1) <a href="' + esc(r.url) + '" target="_blank">@' + esc(r.bot) + '</a> ni oching va <b>Start</b> bosing. 2) <a href="#" onclick="agentTgCheck();return false">Tekshirish</a>';
+    window.open(r.url, '_blank'); } catch (e) { showToast(e.message, 'warning'); }
+}
+async function agentTgCheck() { try { var r = await apiCall('POST', '/watch/tg-check', {}); if (r.linked) { showToast('✅ Telegram ulandi'); agentWatch(); } else showToast('Botga hali Start bosilmadi', 'warning'); } catch (e) { showToast(e.message, 'warning'); } }
+async function agentWatchTest(k) {
+  var i = agentState.watch.items[k], el = document.getElementById('w-prev'); el.textContent = '⏳...';
+  try { await fbFreshToken(); var r = await apiCall('POST', '/watch/test', { fbToken: state.fbToken, adAccountId: i.act, campaignId: i.campaign_id, startDay: i.start_day }); el.textContent = r.text; } catch (e) { el.textContent = '❌ ' + e.message; }
 }
 async function agentStyle() {
   agentModal('<b>⏳ Uslub yuklanmoqda...</b>');
