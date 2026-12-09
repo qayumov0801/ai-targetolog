@@ -1118,7 +1118,7 @@ function agVal(id) { return ((document.getElementById(id) || {}).value || '').tr
 function agentTools() {
   agentModal(agHead('🧰 Asboblar') + '<div style="opacity:.7;margin:6px 0 12px">Har bir asbob avval <b>nima o\'zgarishini ko\'rsatadi</b>, siz tasdiqlaganingizdan keyingina Meta\'da o\'zgartiradi.</div>' +
     '<div style="display:grid;gap:8px">' +
-    '<button style="' + AG_BTN + 'background:#0984e3;color:#fff;text-align:left" onclick="agentTextForm()">✏️ Matnni almashtirish — masalan 30% → 25%, «...гача» kabi muddatli gaplarni olib tashlash</button>' +
+    '<button style="' + AG_BTN + 'background:#0984e3;color:#fff;text-align:left" onclick="agentTextForm()">✏️ Matn tahrirlash — faol reklamalarda istalgan so\'z, raqam yoki gapni almashtirish yoki olib tashlash</button>' +
     '<button style="' + AG_BTN + 'background:#e17055;color:#fff;text-align:left" onclick="agentBudgetForm()">💵 Budjetni tekislash — faol lid kampaniyalaridagi har guruhga bir xil kunlik budjet</button>' +
     '<button style="' + AG_BTN + 'background:#00b894;color:#fff;text-align:left" onclick="agentVideosForm()">🎬 Videolardan reklama — kutubxonadagi raqamli videolar (283–302) → har guruhga N ta, «Vid 283» nomi bilan</button>' +
     '<button style="' + AG_BTN + 'background:#fdcb6e;color:#222;text-align:left" onclick="agentWatch()">⏰ 4-kun kuzatuvi — yangi kampaniyalar hisoboti Telegram/email\'ga avtomatik</button>' +
@@ -1135,15 +1135,17 @@ function agentTextForm() {
   var t = agentState.textQ || {};
   agentModal(agHead('✏️ Matnni almashtirish') +
     '<div style="opacity:.7;margin:6px 0 12px">Faol reklamalarning asosiy matni, sarlavhalari va tavsiflari tekshiriladi. Kalit so\'z uchragan <b>gap butunlay</b> olib tashlanadi. To\'ldirilmagan qoliplar ([сана] kabi) doim olib tashlanadi.</div>' +
-    '<div style="display:flex;gap:8px;flex-wrap:wrap"><label style="font-size:13px;flex:1">Nimani<br><input id="t-from" style="' + AG_INP + '" value="' + esc(t.from || '30%') + '"></label><label style="font-size:13px;flex:1">Nimaga<br><input id="t-to" style="' + AG_INP + '" value="' + esc(t.to || '25%') + '"></label></div>' +
-    '<label style="font-size:13px;display:block;margin-top:8px">Shu so\'zlar bor gaplarni olib tashlash (har qatorga bittasi)<br><textarea id="t-rm" rows="3" style="' + AG_INP + '">' + esc(t.rm != null ? t.rm : 'гача амал\nнарх яна тўлиқ') + '</textarea></label>' +
+    '<label style="font-size:13px;display:block">Almashtirish (har qatorga bittasi: <b>eski → yangi</b>)<br><textarea id="t-rep" rows="3" placeholder="30% → 25%\nbepul yetkazish → tez yetkazish" style="' + AG_INP + '">' + esc(t.rep || '') + '</textarea></label>' +
+    '<label style="font-size:13px;display:block;margin-top:8px">Shu so\'z yoki iboralar bor gaplarni butunlay olib tashlash (har qatorga bittasi)<br><textarea id="t-rm" rows="3" placeholder="masalan: гача амал" style="' + AG_INP + '">' + esc(t.rm || '') + '</textarea></label>' +
     '<label style="font-size:13px;display:block;margin-top:6px"><input type="checkbox" id="t-paused"' + (t.paused ? ' checked' : '') + '> To\'xtatilgan reklamalarni ham tekshirish</label>' +
     '<div style="margin-top:12px;display:flex;gap:8px"><button style="' + AG_BTN + 'background:#0984e3;color:#fff" onclick="agentTextScan()">🔍 Tekshirish</button><button style="' + AG_BTN + 'background:#2a2d35;color:#ddd" onclick="agentTools()">↩︎ Orqaga</button></div>');
 }
+function agParseRep(txt){return String(txt||'').split('\n').map(function(l){var m=l.split(/\s*(?:→|=>|->)\s*/);if(m.length<2)return null;var f=m[0].trim();return f?{from:f,to:m.slice(1).join(' ').trim()}:null;}).filter(Boolean).slice(0,10);}
 async function agentTextScan() {
-  var q = { from: agVal('t-from'), to: (document.getElementById('t-to') || {}).value || '', rm: (document.getElementById('t-rm') || {}).value || '', paused: !!(document.getElementById('t-paused') || {}).checked };
+  if (!agParseRep((document.getElementById('t-rep')||{}).value).length && !((document.getElementById('t-rm')||{}).value||'').trim()) { showToast('Almashtirish yoki olib tashlash uchun kamida bitta qator yozing', 'warning'); return; }
+  var q = { rep: (document.getElementById('t-rep') || {}).value || '', rm: (document.getElementById('t-rm') || {}).value || '', paused: !!(document.getElementById('t-paused') || {}).checked };
   agentState.textQ = q;
-  var rules = { replace: q.from ? [{ from: q.from, to: q.to }] : [], removeSentences: q.rm.split('\n').map(function(x) { return x.trim(); }).filter(Boolean) };
+  var rules = { replace: agParseRep(q.rep), removeSentences: q.rm.split('\n').map(function(x) { return x.trim(); }).filter(Boolean) };
   agentModal('<b>⏳ Reklamalar tekshirilmoqda...</b>');
   try {
     await fbFreshToken();
