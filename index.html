@@ -2250,7 +2250,7 @@ async function nzMonitor() {
   var box = document.getElementById('nz-monitor'); box.innerHTML = '<div class="loading"><div class="spinner"></div>Tekshirilmoqda…</div>';
   try {
     var m = await apiCall('POST', '/agent/monitor', { fbToken: state.fbToken, act: act }); nzLast = m;
-    var h = '<div class="metrics-grid"><div class="metric-card"><div class="metric-value">' + nzFmt(m.today.spend) + '</div><div class="metric-label">Bugun sarf (' + esc(m.currency) + ')</div></div>' +
+    var h = hPeriod(m) + '<div class="metrics-grid"><div class="metric-card"><div class="metric-value">' + nzFmt(m.today.spend) + '</div><div class="metric-label">Bugun sarf (' + esc(m.currency) + ')</div></div>' +
       '<div class="metric-card"><div class="metric-value">' + m.today.results + '</div><div class="metric-label">Bugun natija</div></div>' +
       '<div class="metric-card"><div class="metric-value">' + nzFmt(m.today.cpl) + '</div><div class="metric-label">Bugun CPL</div></div>' +
       (m.goal ? '<div class="metric-card"><div class="metric-value">' + m.goal.got + '/' + m.goal.target + '</div><div class="metric-label">Maqsad (qoldi ' + m.goal.left + ')</div></div>' : '') + '</div>';
@@ -2388,10 +2388,14 @@ function homeAfterLogin(token) {
   document.getElementById('h-main').style.display = 'block';
   document.getElementById('h-card').innerHTML = '<div class="box"><div class="skel" style="width:60%"></div><div class="skel"></div><div class="skel" style="width:80%"></div></div>';
   FB.api('/me/accounts', { fields: 'name,id', limit: 100 }, function(pr) { state.fbPages = (pr && pr.data) || []; homeSetAccess(); });
-  FB.api('/me/adaccounts', { fields: 'name,account_id,account_status,business{name,id}', limit: 100 }, function(r) {
+  FB.api('/me/adaccounts', { fields: 'name,account_id,account_status,business{name,id},insights.date_preset(last_7d){spend}', limit: 200 }, function(r) {
     var list = ((r && r.data) || []).filter(function(a) { return a.account_status === 1; });
     if (!list.length) { document.getElementById('h-card').innerHTML = '<div class="box">Aktiv reklama akkaunti topilmadi.</div>'; return; }
-    home.accounts = list.slice(0, 12).map(function(a) { return { act: 'act_' + a.account_id, name: a.name || ('act_' + a.account_id), bm: a.business ? a.business.id : '' }; });
+    // Faqat oxirgi 7 kunda pul sarflangan akkauntlar (loyihalaringiz), sarf bo'yicha
+    list.forEach(function(a) { a.spend7 = +(((a.insights || {}).data || [])[0] || {}).spend || 0; });
+    var live = list.filter(function(a) { return a.spend7 > 0; }).sort(function(a, b) { return b.spend7 - a.spend7; });
+    home.allAccounts = list;
+    home.accounts = (live.length ? live : list).slice(0, 15).map(function(a) { return { act: 'act_' + a.account_id, name: a.name || ('act_' + a.account_id), bm: a.business ? a.business.id : '' }; });
     var last = localStorage.getItem('at_act');
     home.act = home.accounts.some(function(a) { return a.act === last; }) ? last : home.accounts[0].act;
     homeSetAccess(); agentInit(); var f = document.getElementById('agent-fab'); if (f) f.style.display = 'none';
@@ -2414,7 +2418,8 @@ async function homeLoad(fresh) {
     (r.accounts || []).forEach(function(d) { if (d) home.data[d.act] = d; });
     // Bugun pul sarflanayotgan akkauntlar oldinga
     home.accounts.sort(function(a, b) { var x = home.data[a.act], y = home.data[b.act]; return ((y && y.today ? y.today.spend : -1) - (x && x.today ? x.today.spend : -1)); });
-    document.getElementById('h-time').textContent = 'Yangilandi: ' + new Date().toLocaleTimeString('uz-UZ', { hour: '2-digit', minute: '2-digit' });
+    document.getElementById('h-time').textContent = 'Yangilandi: ' + new Date().toLocaleTimeString('uz-UZ', { hour: '2-digit', minute: '2-digit' }) + ' · ' + home.accounts.length + ' ta loyiha';
+    if (fresh) showToast('🔎 Tekshirildi — ' + home.accounts.length + ' ta loyiha');
   } catch (e) { showToast(e.message, 'warning'); }
   home.loading = false;
   homeChips(); homeRender();
@@ -2426,6 +2431,11 @@ function homeChips() {
   }).join('');
 }
 function homePick(act) { home.act = act; localStorage.setItem('at_act', act); homeSetAccess(); document.getElementById('h-answer').innerHTML = ''; homeChips(); homeRender(); }
+function hFmt(x) { if (!x) return ''; var m = String(x).match(/(\d{4})-(\d{2})-(\d{2})(?: (\d{2}:\d{2}))?/); return m ? m[3] + '.' + m[2] + (m[4] ? ' ' + m[4] : '') : x; }
+function hPeriod(d) {
+  var p = d.period; if (!p) return '';
+  return '<div style="margin:-4px 0 10px;line-height:1.6;font-size:12px;color:var(--text3)">🕒 Bugun: ' + hFmt(p.today.from) + ' – ' + hFmt(p.today.to) + ' · Kecha: ' + hFmt(p.yesterday.from) + ' – ' + hFmt(p.yesterday.to) + '<br>4 kun: ' + hFmt(p.last4.from) + ' – ' + hFmt(p.last4.to) + (p.goal ? ' · Maqsad: ' + hFmt(p.goal.from) + ' – ' + hFmt(p.goal.to) : '') + ' · ' + esc(p.tz) + ' vaqti</div>';
+}
 function hMoney(v, cur) { return v == null ? '—' : (+v).toFixed(2) + (cur === 'USD' ? '$' : ' ' + (cur || '')); }
 function hDelta(t, y, lowerIsBetter) {
   if (t == null || y == null || !y) return '';
@@ -2443,7 +2453,7 @@ function homeRender() {
     '<div class="nums"><div class="num"><b>' + hMoney(d.today.spend, c) + '</b><small>Sarf</small>' + hDelta(d.today.spend, d.yesterday.spend) + '</div>' +
     '<div class="num"><b>' + d.today.results + '</b><small>Natija</small></div>' +
     '<div class="num"><b>' + hMoney(d.today.cpl, c) + '</b><small>CPL</small>' + hDelta(d.today.cpl, d.yesterday.cpl, true) + '</div></div>' +
-    '<div class="summary">' + esc(d.summary) + '</div>';
+    hPeriod(d) + '<div class="summary">' + esc(d.summary) + '</div>';
   if (d.goal) { var p = Math.min(100, Math.round(d.goal.got / d.goal.target * 100)); h += '<div style="margin-top:12px" class="muted">Maqsad: ' + d.goal.got + ' / ' + d.goal.target + ' lid · kuniga ~' + d.goal.perDay + '</div><div class="bar"><i style="width:' + p + '%"></i></div>'; }
   (d.alerts || []).forEach(function(a) { h += '<div class="badge badge-danger" style="margin-top:10px">⚠️ ' + esc(a) + '</div>'; });
   h += '</div>';
@@ -2458,8 +2468,9 @@ function homeRender() {
     h += '</div>';
   }
   if ((d.adsets || []).length) {
-    h += '<div class="box"><details><summary>Aktiv guruhlar (' + d.adsets.length + ')</summary><div class="table-wrap" style="margin-top:10px"><table><tr><th>Guruh</th><th>Bugun</th><th>Kecha</th><th>4 kun CPL</th></tr>';
-    d.adsets.forEach(function(a) { h += '<tr><td>' + esc(a.name) + '</td><td>' + hMoney(a.today.spend, c) + ' · ' + a.today.results + '</td><td>' + hMoney(a.yesterday.spend, c) + ' · ' + a.yesterday.results + '</td><td>' + hMoney(a.cpl4, c) + '</td></tr>'; });
+    var P = d.period || { today: {}, yesterday: {}, last4: {} };
+    h += '<div class="box"><details><summary>Aktiv guruhlar (' + d.adsets.length + ')</summary><div class="table-wrap" style="margin-top:10px"><table><tr><th>Guruh</th><th>Bugun<br><small>' + hFmt(P.today.from) + '–' + (hFmt(P.today.to).split(' ')[1] || '') + '</small></th><th>Kecha<br><small>' + hFmt(P.yesterday.from).split(' ')[0] + '</small></th><th>4 kun CPL<br><small>' + hFmt(P.last4.from) + '–' + hFmt(P.last4.to) + '</small></th></tr>';
+    d.adsets.forEach(function(a) { h += '<tr><td>' + esc(a.name) + (a.fresh ? '<br><span class="badge badge-info">yangi — hali ko\'rsatilmagan</span>' : '') + (a.campaign ? '<br><small class="muted">' + esc(a.campaign) + '</small>' : '') + '</td><td>' + hMoney(a.today.spend, c) + ' · ' + a.today.results + '</td><td>' + hMoney(a.yesterday.spend, c) + ' · ' + a.yesterday.results + '</td><td>' + hMoney(a.cpl4, c) + '</td></tr>'; });
     h += '</table></div></details><div class="muted" style="margin-top:8px">Chegaralar: pauza > ' + hMoney(d.thresholds.cpl_pause, c) + ', dublikat ≤ ' + hMoney(d.thresholds.cpl_dup, c) + ' — ' + esc(d.thresholds.source) + '</div></div>';
   }
   el.innerHTML = h;
@@ -2500,7 +2511,7 @@ function homeSettings() {
 }
 function homeToWizard() { localStorage.setItem('at_mode', 'new'); document.getElementById('home').style.display = 'none'; showMainApp(); goStep(1); }
 function homeReport() {
-  var rows = home.accounts.map(function(a) { var d = home.data[a.act] || {}; return '<div class="sg"><div class="ic"><span class="dot ' + (d.status || '') + '" style="display:inline-block;width:10px;height:10px"></span></div><div style="flex:1"><div class="t" style="cursor:pointer" onclick="homePick(\'' + a.act + '\')">' + esc(d.name || a.name) + '</div><div class="r">' + esc(d.summary || d.error || '—') + '</div></div></div>'; }).join('');
+  var rows = home.accounts.map(function(a) { var d = home.data[a.act] || {}; return '<div class="sg"><div class="ic"><span class="dot ' + (d.status || '') + '" style="display:inline-block;width:10px;height:10px"></span></div><div style="flex:1"><div class="t" style="cursor:pointer" onclick="homePick(\'' + a.act + '\')">' + esc(d.name || a.name) + '</div><div class="r">' + esc(d.summary || d.error || '—') + '</div>' + (d.period ? '<div class="w">🕒 ' + hFmt(d.period.today.from) + ' – ' + hFmt(d.period.today.to) + ' (' + esc(d.period.tz) + ')</div>' : '') + '</div></div>'; }).join('');
   document.getElementById('h-answer').innerHTML = '<div class="box"><div class="font-bold">Hamma loyihalar</div>' + rows + '</div>';
 }
 async function homeAsk() {
