@@ -257,6 +257,9 @@
  <div class="step-tab" id="tab-5" onclick="goStep(5)">
  <span class="step-num">5</span> Optimizatsiya
  </div>
+ <div class="step-tab" id="tab-6" onclick="goStep(6); nzAct() && nzLoadSettings()">
+ <span class="step-num">6</span> Nazorat
+ </div>
 </div>
 
 <div class="main" id="main-content" style="display:none">
@@ -406,7 +409,7 @@
 
  <div class="ai-block" id="ai-strategy-block" style="display:none;border:1px solid var(--accent,#6c3ce1)">
  <div class="ai-block-title">🧠 AI Strategik Tahlil <span id="ai-strategy-src" style="font-size:10px;opacity:.6"></span></div>
- <div id="ai-strategy" class="text-sm" style="line-height:1.7"></div>
+ <div id="ai-strategy" class="text-sm" style="line-height:1.7;white-space:pre-wrap"></div>
  </div>
 
  <div class="card">
@@ -543,7 +546,7 @@
  <div class="page" id="page-5">
  <div class="ai-block" id="opt-ai-block" style="display:none;border:1px solid var(--accent,#6c3ce1);margin-bottom:16px">
  <div class="ai-block-title">🧠 AI Optimizatsiya (real vaqt tahlili)</div>
- <div id="opt-ai" class="text-sm" style="line-height:1.7"></div>
+ <div id="opt-ai" class="text-sm" style="line-height:1.7;white-space:pre-wrap"></div>
  </div>
  <div class="card">
  <div class="card-title">🔧 AI Optimizatsiya Tavsiyalari</div>
@@ -554,6 +557,71 @@
  <!-- creative-scenarios va stavkalar-section — ichki bilim sifatida saqlanadi, UI da ko'rsatilmaydi -->
  <div id="creative-scenarios" style="display:none"></div>
  <div id="stavkalar-section" style="display:none"></div>
+ </div>
+
+ <div class="page" id="page-6">
+ <div class="card">
+ <div class="card-title">🛡 Nazorat markazi</div>
+ <div class="card-sub">Tanlangan akkaunt: <b id="nz-act">—</b>. AI faqat taklif qiladi; pauza, dublikat va yoqish siz tasdiqlaganingizdan keyin bajariladi. Hamma narsa PAUSED holatda yaratiladi va jurnalga yoziladi.</div>
+ <div class="flex gap-10" style="flex-wrap:wrap">
+ <button class="btn btn-primary btn-sm" onclick="nzMonitor()">🔎 Hozir tekshirish</button>
+ <button class="btn btn-outline btn-sm" onclick="nzLoadSettings()">⚙️ Sozlamalarni yuklash</button>
+ <button class="btn btn-outline btn-sm" onclick="nzLoadLog()">📜 Jurnal</button>
+ </div>
+ <div id="nz-monitor" class="mt-16"></div>
+ </div>
+
+ <div class="card">
+ <div class="card-title">⚙️ Loyiha sozlamalari</div>
+ <div class="card-sub">Har bir reklama akkaunti uchun alohida chegaralar, qora ro'yxat va FAQ.</div>
+ <div class="form-grid">
+ <div class="form-group"><label>Loyiha nomi</label><input id="nz-name" placeholder="Sales Doctor"></div>
+ <div class="form-group"><label>Mijoz akkaunti (har harakat qo'shimcha tasdiq)</label><select id="nz-client"><option value="0">Yo'q</option><option value="1">Ha</option></select></div>
+ <div class="form-group"><label>Pauza chegarasi — CPL dan yuqori</label><input id="nz-cpl-pause" type="number" step="0.1" value="3"></div>
+ <div class="form-group"><label>Dublikat chegarasi — CPL gacha</label><input id="nz-cpl-dup" type="number" step="0.1" value="2.5"></div>
+ <div class="form-group"><label>Dublikat guruh byudjeti (kunlik)</label><input id="nz-dup-budget" type="number" step="1" value="8"></div>
+ <div class="form-group"><label>Maksimal kunlik byudjet (limit)</label><input id="nz-max" type="number" step="1" value="50"></div>
+ <div class="form-group"><label>Lid maqsadi (soni)</label><input id="nz-goal" type="number" placeholder="700"></div>
+ <div class="form-group"><label>Maqsad hisoblanadigan sana</label><input id="nz-goal-since" type="date"></div>
+ <div class="form-group full"><label>Qora ro'yxat — ishlatilmaydigan video ID'lar (har qatorda bittadan)</label><textarea id="nz-blacklist" rows="3" placeholder="1234567890"></textarea></div>
+ <div class="form-group full"><label>Loyiha FAQ — narx, sana, manzil, aloqa, ko'p beriladigan savollar (avtojavoblar faqat shundan yoziladi)</label><textarea id="nz-faq" rows="5"></textarea></div>
+ </div>
+ <button class="btn btn-primary mt-16" onclick="nzSaveSettings()">💾 Saqlash</button>
+ </div>
+
+ <div class="card">
+ <div class="card-title">💬 Direct reklama + avtojavob tugmalari</div>
+ <div class="card-sub">AI FAQ va aktiv reklama matnlaridan salomlashish va 4 ta tugma yozadi. Siz tahrirlab tasdiqlaysiz, keyin kampaniya PAUSED holatda yaratiladi.</div>
+ <div class="form-grid">
+ <div class="form-group full"><label>Mavzu</label><input id="nz-topic" placeholder="Masalan: 25-dekabr seminari"></div>
+ </div>
+ <button class="btn btn-outline btn-sm mt-16" onclick="nzDraft()">✍️ AI shablon yozsin</button>
+ <div class="form-grid mt-16">
+ <div class="form-group full"><label>Salomlashish matni</label><input id="nz-greeting"></div>
+ <div class="form-group full" id="nz-ib"></div>
+ <div class="form-group"><label>Instagram akkaunt ID</label><input id="nz-ig" placeholder="1784…"></div>
+ <div class="form-group"><label>Video ID</label><input id="nz-video" placeholder="Media Library'dagi video ID"></div>
+ <div class="form-group full"><label>Reklama matni</label><textarea id="nz-body" rows="4"></textarea></div>
+ <div class="form-group"><label>Kunlik byudjet</label><input id="nz-mbudget" type="number" value="5"></div>
+ <div class="form-group"><label>Yosh (dan–gacha)</label><div class="flex gap-10"><input id="nz-agemin" type="number" value="21" style="width:50%"><input id="nz-agemax" type="number" value="55" style="width:50%"></div></div>
+ </div>
+ <button class="btn btn-primary mt-16" onclick="nzCreateMsgAd()">📦 PAUSED holatda yaratish</button>
+ <div id="nz-msg-out" class="text-sm mt-16"></div>
+ </div>
+
+ <div class="card">
+ <div class="card-title">📨 Telegram hisobot</div>
+ <div class="card-sub">Har kuni 09:00 va 20:00 (Toshkent) tanlangan akkauntlar bo'yicha hisobot va takliflar. Chat ID'ni @userinfobot orqali bilib olasiz; avval botimizga /start yozing.</div>
+ <div class="form-grid">
+ <div class="form-group"><label>Telegram chat ID</label><input id="nz-chat"></div>
+ <div class="form-group"><label>Akkauntlar (vergul bilan)</label><input id="nz-acts" placeholder="act_123, act_456"></div>
+ </div>
+ <div class="flex gap-10 mt-16" style="flex-wrap:wrap">
+ <button class="btn btn-primary btn-sm" onclick="nzSaveTg(true)">✅ Yoqish va saqlash</button>
+ <button class="btn btn-outline btn-sm" onclick="nzSaveTg(false)">⏸ O'chirish</button>
+ <button class="btn btn-outline btn-sm" onclick="nzTestTg()">📤 Hozir sinab yuborish</button>
+ </div>
+ </div>
  </div>
 
 </div>
@@ -606,22 +674,6 @@ var API_URL = window.location.hostname === 'localhost' || window.location.hostna
   : 'https://ai-targetolog.onrender.com/api';
 
 var TOKEN_KEY = 'ait_token';
-var FB_ACC_KEY = 'ait_fb_acc';
-// Server uxlab qolgan bo'lsa — sahifa ochilishi bilan uyg'otamiz (birinchi so'rov tez bo'lsin)
-try { fetch((location.hostname === 'localhost' || location.hostname === '127.0.0.1' ? 'http://localhost:3001/api' : 'https://ai-targetolog.onrender.com/api') + '/health').catch(function() {}); } catch (e) {}
-// Facebook tokeni 1–2 soatda eskiradi — agent so'rovidan oldin yangisini olamiz
-function watchTokenRefresh() {
-  try { var last = +localStorage.getItem('ait_watch_tok') || 0; if (!last || Date.now() - last < 20 * 3600 * 1000 || !state.fbToken || !localStorage.getItem(TOKEN_KEY)) return;
-    localStorage.setItem('ait_watch_tok', String(Date.now())); apiCall('POST', '/watch/token', { fbToken: state.fbToken }).catch(function() {}); } catch (e) {}
-}
-function fbFreshToken() {
-  return new Promise(function(resolve) {
-    if (typeof FB === 'undefined' || !FB_READY) return resolve(state.fbToken);
-    var done = false; setTimeout(function() { if (!done) { done = true; resolve(state.fbToken); } }, 4000);
-    try { FB.getLoginStatus(function(r) { if (done) return; done = true; if (r && r.authResponse && r.authResponse.accessToken) { state.fbToken = r.authResponse.accessToken; watchTokenRefresh(); } resolve(state.fbToken); }, true); }
-    catch (e) { done = true; resolve(state.fbToken); }
-  });
-}
 var USER_KEY = 'ait_user';
 
 // ===== FACEBOOK LOGIN =====
@@ -636,16 +688,6 @@ function loadFacebookSDK() {
     FB_READY = true;
     var b = document.getElementById('fb-connect-block');
     if (b) b.style.display = 'block';
-    // Sahifa yangilansa ham Facebook ulanishi va tanlangan akkaunt saqlanib qoladi
-    try {
-      FB.getLoginStatus(function(r) {
-        if (!r || r.status !== 'connected' || !r.authResponse) return;
-        state.fbToken = r.authResponse.accessToken;
-        var saved = null; try { saved = JSON.parse(localStorage.getItem(FB_ACC_KEY) || 'null'); } catch (e) {}
-        if (saved && saved.accId && !state.fbAccess) state.fbAccess = saved;
-        if (state.fbAccess && state.fbAccess.accId) agentInit();
-      });
-    } catch (e) {}
   };
   (function(d, s, id){
     if (d.getElementById(id)) return;
@@ -672,14 +714,8 @@ async function apiCall(method, path, body, auth) {
     if (tk) opts.headers['Authorization'] = 'Bearer ' + tk;
   }
   if (body) opts.body = JSON.stringify(body);
-  try { opts.signal = AbortSignal.timeout(path.indexOf('/agent/') === 0 ? 240000 : 90000); } catch (e) {}
-  var res;
-  try { res = await fetch(API_URL + path, opts); }
-  catch (e) { throw new Error(e && e.name === 'TimeoutError' ? 'Server javob bermadi (vaqt tugadi). Qayta urinib ko\'ring.' : 'Internet yoki server bilan aloqa yo\'q. Qayta urinib ko\'ring.'); }
-  var data = null;
-  try { data = await res.json(); } catch (e) { data = null; }
-  if (!data) throw new Error(res.status >= 500 ? 'Server hozir yangilanmoqda yoki uyg\'onmoqda (' + res.status + '). 30 soniyadan keyin qayta urinib ko\'ring.' : 'Server javobi tushunarsiz (' + res.status + ')');
-  if (res.status === 401 && path.indexOf('/auth/') !== 0) throw new Error((data && data.error) || 'Sessiya tugagan — qayta kiring');
+  var res = await fetch(API_URL + path, opts);
+  var data = await res.json();
   if (!res.ok) throw new Error(data.error || 'Xato');
   return data;
 }
@@ -989,7 +1025,6 @@ async function fbSelectAccount() {
   var pageId = pages.length ? pages[0].id : '';
   if (pages.length) pageName = pages[0].name || pageName;
   state.fbAccess = { accId: accId, bmId: bmId, pageName: pageName, pageId: pageId };
-  try { localStorage.setItem(FB_ACC_KEY, JSON.stringify(state.fbAccess)); } catch (e) {}
   agentInit();
   var tk = localStorage.getItem(TOKEN_KEY);
   if (tk) { try { await apiCall('PATCH', '/auth/update-fb', { fb_acc_id: accId, bm_id: bmId, page_name: pageName }); } catch(e) {} }
@@ -1027,431 +1062,16 @@ function agentOpen() {
   if (!state.fbToken || !state.fbAccess || !state.fbAccess.accId) { showToast('Avval Facebook bilan ulanib, akkaunt tanlang', 'warning'); return; }
   if (!localStorage.getItem(TOKEN_KEY)) { showToast('AI buyruq uchun tizimga kiring', 'warning'); return; }
   agentModal('<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:17px">🤖 AI buyruq</b><span style="cursor:pointer;font-size:20px" onclick="agentClose()">✕</span></div>' +
-    '<div style="opacity:.7;margin:6px 0 12px">Akkaunt: ' + esc(state.fbAccess.accId) + '. Bot aktiv reklamangizdan maqsad, sahifa va tugmani nusxalaydi, <b>sizning uslubingiz</b> (⚙️) va Hayot aka metodikasi bo\'yicha xabarlar yozadi, kampaniyani <b>to\'xtatilgan holatda</b> tayyorlaydi. Siz tasdiqlamaguncha pul sarflanmaydi.</div>' +
-    '<textarea id="agent-cmd" rows="4" style="' + AG_INP + '" placeholder="Masalan: oxirgi 4 ta videoni ol, aktiv forma reklamam uslubida yoz, har guruhga 5$. Yoki: Hayot aka usulida 3 ta auditoriya bilan yoq">' + esc(agentState.lastCmd || '') + '</textarea>' +
-    '<div style="font-size:12px;opacity:.65;margin-top:6px">💡 "oltin nisbat" / "Hayot aka usulida" deb yozsangiz — Broad + yaqin auditoriyalar × xabarlar tuziladi. "broad" desangiz — bitta auditoriya.</div>' +
-    '<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button style="' + AG_BTN + 'background:#6c5ce7;color:#fff" onclick="agentPlan()">Reja tuzish</button><button style="' + AG_BTN + 'background:#00b894;color:#fff" onclick="agentWinnersForm()">🏆 G\'oliblarni nusxalash</button><button style="' + AG_BTN + 'background:#0984e3;color:#fff" onclick="agentTools()">🧰 Asboblar</button><button style="' + AG_BTN + 'background:#2a2d35;color:#ddd" onclick="agentStyle()">⚙️ Mening uslubim</button><button style="' + AG_BTN + 'background:#2a2d35;color:#ddd" onclick="agentClose()">Yopish</button></div>');
-}
-// ===== G'OLIBLARNI NUSXALASH =====
-function agDay(off) { var d = new Date(Date.now() + 5 * 3600 * 1000 + off * 86400000); return d.toISOString().slice(0, 10); }
-function agentWinnersForm() {
-  var w = agentState.win || {};
-  agentModal('<div style="display:flex;justify-content:space-between"><b style="font-size:17px">🏆 G\'oliblarni nusxalash</b><span style="cursor:pointer;font-size:20px" onclick="agentClose()">✕</span></div>' +
-    '<div style="opacity:.7;margin:6px 0 12px">Tanlangan kunlardagi eng arzon lid olgan guruhlarni topadi. Ularning genetikasi (auditoriya, matn, video) saqlangan holda yangi kampaniya <b>to\'xtatilgan holatda</b> yaratiladi.</div>' +
-    '<div style="display:flex;gap:10px;flex-wrap:wrap">' +
-    '<label style="font-size:13px">Dan<br><input id="w-since" type="date" value="' + esc(w.since || agDay(-4)) + '" style="' + AG_INP + 'width:150px"></label>' +
-    '<label style="font-size:13px">Gacha<br><input id="w-until" type="date" value="' + esc(w.until || agDay(-1)) + '" style="' + AG_INP + 'width:150px"></label>' +
-    '<label style="font-size:13px">Kamida lid<br><input id="w-min" type="number" min="1" value="' + esc(w.minLeads || 3) + '" style="' + AG_INP + 'width:90px"></label>' +
-    '<label style="font-size:13px">Nechta guruh<br><input id="w-top" type="number" min="1" max="10" value="' + esc(w.top || 5) + '" style="' + AG_INP + 'width:90px"></label></div>' +
-    '<div style="margin-top:14px;display:flex;gap:8px"><button style="' + AG_BTN + 'background:#00b894;color:#fff" onclick="agentWinners()">🔍 Tahlil qilish</button><button style="' + AG_BTN + 'background:#2a2d35;color:#ddd" onclick="agentOpen()">↩︎ Orqaga</button></div>');
-}
-async function agentWinners() {
-  var g = function(id) { return (document.getElementById(id) || {}).value; };
-  var q = { since: g('w-since'), until: g('w-until'), minLeads: g('w-min'), top: g('w-top') };
-  agentState.win = q;
-  agentModal('<b>⏳ Kabinet tahlil qilinmoqda...</b><div style="opacity:.7;margin-top:8px">Guruhlar, reklamalar va formalar o\'qilyapti (10–30 soniya).</div>');
-  try {
-    await fbFreshToken();
-    var r = await apiCall('POST', '/agent/winners', Object.assign({ fbToken: state.fbToken, adAccountId: state.fbAccess.accId }, q));
-    agentState.winData = r; agentRenderWinners();
-  } catch (e) { agentModal('<b>❌ Tahlil bo\'lmadi</b><div style="margin:8px 0">' + esc(e.message) + '</div><button style="' + AG_BTN + 'background:#6c5ce7;color:#fff" onclick="agentWinnersForm()">Orqaga</button>'); }
-}
-function agentRenderWinners() {
-  var r = agentState.winData; var cur = esc(r.currency || 'USD');
-  if (!r.adsets || !r.adsets.length) { agentModal('<b>Natija yo\'q</b><div style="margin:8px 0">' + esc(r.note || 'Guruh topilmadi') + '</div><button style="' + AG_BTN + 'background:#6c5ce7;color:#fff" onclick="agentWinnersForm()">Orqaga</button>'); return; }
-  var sets = r.adsets.map(function(a, i) {
-    var ads = a.ads.map(function(ad) {
-      var dis = !ad.copyable, on = ad.copyable && ad.leads > 0;
-      var row = '<label style="display:block;font-size:13px;margin:3px 0' + (dis ? ';opacity:.45' : '') + '"><input type="checkbox" class="w-ad" data-set="' + esc(a.id) + '" value="' + esc(ad.id) + '"' + (on ? ' checked' : '') + (dis ? ' disabled' : '') + '> <b>' + esc(ad.name) + '</b> — ' +
-        (ad.leads ? ad.leads + ' lid, $' + ad.cpl : 'lid yo\'q') + ' · $' + (+ad.spend).toFixed(2) + (ad.formName ? ' · forma: ' + esc(ad.formName) : '') + (dis ? ' · ' + esc(ad.why) : '') + '</label>';
-      if (ad.copyable && ad.placeholder) row += '<div style="margin:2px 0 8px 22px"><div style="color:#ff7675;font-size:12px">⚠️ Matnda to\'ldirilmagan qolip bor ([...]). Tuzatmaguncha yaratilmaydi:</div><textarea class="w-body" data-ad="' + esc(ad.id) + '" rows="5" style="' + AG_INP + 'font-size:12px;border-color:#ff7675">' + esc(ad.body) + '</textarea></div>';
-      return row;
-    }).join('');
-    return '<div style="border:1px solid #2c2f37;border-radius:10px;padding:10px;margin:8px 0"><label style="font-size:14px"><input type="checkbox" class="w-set" value="' + esc(a.id) + '"' + (i < 3 ? ' checked' : '') + '> <b>#' + (i + 1) + ' ' + esc(a.name) + '</b></label>' +
-      '<div style="font-size:12px;opacity:.75;margin:2px 0 6px 22px">' + esc(a.campaign) + ' · <b>CPL $' + a.cpl + '</b> · ' + a.leads + ' lid · $' + (+a.spend).toFixed(2) + (a.ctr ? ' · CTR ' + a.ctr + '%' : '') + '</div>' + ads + '</div>';
-  }).join('');
-  var forms = '<option value="">Asl formasini saqlash</option>' + (r.forms || []).map(function(f) { return '<option value="' + esc(f.id) + '">' + esc(f.name) + ' (' + esc(f.created) + ')</option>'; }).join('');
-  agentModal('<div style="display:flex;justify-content:space-between"><b style="font-size:17px">🏆 G\'oliblar: ' + esc(r.since) + ' — ' + esc(r.until) + '</b><span style="cursor:pointer;font-size:20px" onclick="agentClose()">✕</span></div>' +
-    '<div style="opacity:.7;margin:6px 0;font-size:13px">CPL bo\'yicha tartiblangan. Lid olib kelgan reklamalar oldindan belgilangan. Turli mahsulot (forma) guruhlarini aralashtirmang.</div>' + sets +
-    '<div style="margin:10px 0"><b>Forma</b><br><select id="w-form" style="' + AG_INP + '">' + forms + '</select></div>' +
-    '<div style="margin:10px 0"><b>Har guruhga kunlik (' + cur + '):</b> <input id="w-per" type="number" min="1" step="any" value="' + esc(r.perAdset || 5) + '" oninput="agentWinCalc()" style="' + AG_INP + 'width:110px;display:inline-block"> <span id="w-calc" style="font-size:13px;opacity:.85"></span></div>' +
-    '<div style="margin:10px 0"><b>Kampaniya nomi</b> <span style="opacity:.6;font-size:12px">(bo\'sh — uslubingiz bo\'yicha)</span><input id="w-name" style="' + AG_INP + '" placeholder="Lead-' + esc(agDay(0).split('-').reverse().join('.')) + ' — TOP"></div>' +
-    '<div id="w-warn" style="color:#fdcb6e;font-size:13px"></div>' +
-    '<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button style="' + AG_BTN + 'background:#00b894;color:#fff" onclick="agentClone()">✅ Kampaniya yaratish (to\'xtatilgan)</button><button style="' + AG_BTN + 'background:#2a2d35;color:#ddd" onclick="agentWinnersForm()">↩︎ Davrni o\'zgartirish</button></div>');
-  document.querySelectorAll('.w-set,.w-ad').forEach(function(x) { x.addEventListener('change', agentWinCalc); });
-  agentWinCalc();
-}
-function agentWinSelection() {
-  var on = {}; document.querySelectorAll('.w-set:checked').forEach(function(x) { on[x.value] = true; });
-  var sel = {}; document.querySelectorAll('.w-ad:checked').forEach(function(x) { var s = x.getAttribute('data-set'); if (!on[s]) return; (sel[s] = sel[s] || []).push(x.value); });
-  return Object.keys(sel).map(function(k) { return { adsetId: k, adIds: sel[k] }; });
-}
-function agentWinCalc() {
-  var el = document.getElementById('w-calc'); if (!el) return;
-  var sel = agentWinSelection(), per = parseFloat((document.getElementById('w-per') || {}).value) || 0;
-  var ads = sel.reduce(function(n, x) { return n + x.adIds.length; }, 0);
-  el.innerHTML = '× ' + sel.length + ' guruh = <b>' + (Math.round(per * sel.length * 100) / 100) + ' ' + esc((agentState.winData || {}).currency || '') + '/kun</b> · ' + ads + ' ta reklama';
-  // Turli formalar (mahsulotlar) aralashmasin
-  var forms = {}; (agentState.winData.adsets || []).forEach(function(a) { a.ads.forEach(function(ad) { if (sel.some(function(x) { return x.adIds.indexOf(ad.id) >= 0; }) && ad.form) forms[ad.formName || ad.form] = 1; }); });
-  var w = document.getElementById('w-warn'); var fk = Object.keys(forms);
-  if (w) w.textContent = fk.length > 1 ? '⚠️ Tanlangan reklamalar turli formalardan: ' + fk.join(', ') + '. Bu turli mahsulot bo\'lishi mumkin — bitta forma tanlasangiz, hammasi o\'sha formaga ulanadi.' : '';
-}
-async function agentClone() {
-  var r = agentState.winData; var sel = agentWinSelection();
-  if (!sel.length) { showToast('Kamida 1 ta guruh va reklama tanlang', 'warning'); return; }
-  var bodies = {}, bad = false;
-  document.querySelectorAll('.w-body').forEach(function(t) { var id = t.getAttribute('data-ad'); if (!sel.some(function(x) { return x.adIds.indexOf(id) >= 0; })) return; bodies[id] = t.value; if (/\[[^\]\n]{1,25}\]|\{[^}\n]{1,25}\}/.test(t.value)) bad = true; });
-  if (bad) { showToast('Qizil belgilangan matnlardagi [...] qolipni tuzating yoki o\'sha reklamani olib tashlang', 'warning'); return; }
-  var per = parseFloat((document.getElementById('w-per') || {}).value) || r.perAdset;
-  var formId = (document.getElementById('w-form') || {}).value || '', cname = ((document.getElementById('w-name') || {}).value || '').trim(); // oyna yangilanishidan OLDIN o'qiladi
-  agentModal('<b>⏳ Kampaniya yaratilmoqda...</b><div style="opacity:.7;margin-top:8px">' + sel.length + ' ta guruh. To\'xtatilgan holatda yaratiladi, Meta qo\'shadigan begona videolar o\'chiriladi.</div>');
-  try {
-    await fbFreshToken();
-    var res = await apiCall('POST', '/agent/clone', { fbToken: state.fbToken, planId: r.planId, selections: sel, formId: formId, perAdset: per, campaignName: cname, bodies: bodies });
-    agentState.result = res; agentRenderResult(res);
-  } catch (e) { agentModal('<b>❌ Yaratilmadi</b><div style="margin:8px 0">' + esc(e.message) + '</div><button style="' + AG_BTN + 'background:#6c5ce7;color:#fff" onclick="agentRenderWinners()">Ro\'yxatga qaytish</button>'); }
-}
-// ===== OMMAVIY ASBOBLAR (v2.10) =====
-function agHead(t) { return '<div style="display:flex;justify-content:space-between"><b style="font-size:17px">' + t + '</b><span style="cursor:pointer;font-size:20px" onclick="agentClose()">✕</span></div>'; }
-function agErr(e, back) { agentModal('<b>❌ Bajarilmadi</b><div style="margin:8px 0">' + esc(e.message || e) + '</div><button style="' + AG_BTN + 'background:#6c5ce7;color:#fff" onclick="' + back + '()">Orqaga</button>'); }
-function agVal(id) { return ((document.getElementById(id) || {}).value || '').trim(); }
-function agentTools() {
-  agentModal(agHead('🧰 Asboblar') + '<div style="opacity:.7;margin:6px 0 12px">Har bir asbob avval <b>nima o\'zgarishini ko\'rsatadi</b>, siz tasdiqlaganingizdan keyingina Meta\'da o\'zgartiradi.</div>' +
-    '<div style="display:grid;gap:8px">' +
-    '<button style="' + AG_BTN + 'background:#0984e3;color:#fff;text-align:left" onclick="agentTextForm()">✏️ Matn tahrirlash — faol reklamalarda istalgan so\'z, raqam yoki gapni almashtirish yoki olib tashlash</button>' +
-    '<button style="' + AG_BTN + 'background:#e17055;color:#fff;text-align:left" onclick="agentBudgetForm()">💵 Budjetni tekislash — faol lid kampaniyalaridagi har guruhga bir xil kunlik budjet</button>' +
-    '<button style="' + AG_BTN + 'background:#00b894;color:#fff;text-align:left" onclick="agentVideosForm()">🎬 Videolardan reklama — kutubxonadagi raqamli videolar (283–302) → har guruhga N ta, «Vid 283» nomi bilan</button>' +
-    '<button style="' + AG_BTN + 'background:#fdcb6e;color:#222;text-align:left" onclick="agentWatch()">⏰ 4-kun kuzatuvi — yangi kampaniyalar hisoboti Telegram/email\'ga avtomatik</button>' +
-    '<button style="' + AG_BTN + 'background:#6c5ce7;color:#fff;text-align:left" onclick="agentReportForm()">📊 Lid hisoboti — kunlik eng ko\'p / eng kam / o\'rtacha, lid narxi</button>' +
-    '<button style="' + AG_BTN + 'background:#6c5ce7;color:#fff;text-align:left" onclick="agentActivityForm()">🕓 O\'zgarishlar tarixi — kim, qachon, nimani o\'zgartirdi</button>' +
-    '<button style="' + AG_BTN + 'background:#d63031;color:#fff;text-align:left" onclick="agentRejected()">🚫 Rad etilgan reklamalar — sabab va tuzatish</button>' +
-    '<button style="' + AG_BTN + 'background:#e17055;color:#fff;text-align:left" onclick="agentRelated()">🧹 Begona videolarni tozalash — ishlab turgan reklamalarda</button>' +
-    '<button style="' + AG_BTN + 'background:#0984e3;color:#fff;text-align:left" onclick="agentPageForm()">📄 Boshqa sahifadan reklama — forma va kampaniya nusxasi</button>' +
-    '<button style="' + AG_BTN + 'background:#0984e3;color:#fff;text-align:left" onclick="agentPixelForm()">🎯 Piksel tekshiruvi — hodisalar, domenlar, Advanced Matching</button>' +
-    '</div><div style="margin-top:12px"><button style="' + AG_BTN + 'background:#2a2d35;color:#ddd" onclick="agentOpen()">↩︎ Orqaga</button></div>');
-}
-// --- Matn ---
-function agentTextForm() {
-  var t = agentState.textQ || {};
-  agentModal(agHead('✏️ Matnni almashtirish') +
-    '<div style="opacity:.7;margin:6px 0 12px">Faol reklamalarning asosiy matni, sarlavhalari va tavsiflari tekshiriladi. Kalit so\'z uchragan <b>gap butunlay</b> olib tashlanadi. To\'ldirilmagan qoliplar ([сана] kabi) doim olib tashlanadi.</div>' +
-    '<label style="font-size:13px;display:block">Almashtirish (har qatorga bittasi: <b>eski → yangi</b>)<br><textarea id="t-rep" rows="3" placeholder="30% → 25%\nbepul yetkazish → tez yetkazish" style="' + AG_INP + '">' + esc(t.rep || '') + '</textarea></label>' +
-    '<label style="font-size:13px;display:block;margin-top:8px">Shu so\'z yoki iboralar bor gaplarni butunlay olib tashlash (har qatorga bittasi)<br><textarea id="t-rm" rows="3" placeholder="masalan: гача амал" style="' + AG_INP + '">' + esc(t.rm || '') + '</textarea></label>' +
-    '<label style="font-size:13px;display:block;margin-top:6px"><input type="checkbox" id="t-paused"' + (t.paused ? ' checked' : '') + '> To\'xtatilgan reklamalarni ham tekshirish</label>' +
-    '<div style="margin-top:12px;display:flex;gap:8px"><button style="' + AG_BTN + 'background:#0984e3;color:#fff" onclick="agentTextScan()">🔍 Tekshirish</button><button style="' + AG_BTN + 'background:#2a2d35;color:#ddd" onclick="agentTools()">↩︎ Orqaga</button></div>');
-}
-function agParseRep(txt){return String(txt||'').split('\n').map(function(l){var m=l.split(/\s*(?:→|=>|->)\s*/);if(m.length<2)return null;var f=m[0].trim();return f?{from:f,to:m.slice(1).join(' ').trim()}:null;}).filter(Boolean).slice(0,10);}
-async function agentTextScan() {
-  if (!agParseRep((document.getElementById('t-rep')||{}).value).length && !((document.getElementById('t-rm')||{}).value||'').trim()) { showToast('Almashtirish yoki olib tashlash uchun kamida bitta qator yozing', 'warning'); return; }
-  var q = { rep: (document.getElementById('t-rep') || {}).value || '', rm: (document.getElementById('t-rm') || {}).value || '', paused: !!(document.getElementById('t-paused') || {}).checked };
-  agentState.textQ = q;
-  var rules = { replace: agParseRep(q.rep), removeSentences: q.rm.split('\n').map(function(x) { return x.trim(); }).filter(Boolean) };
-  agentModal('<b>⏳ Reklamalar tekshirilmoqda...</b>');
-  try {
-    await fbFreshToken();
-    var r = await apiCall('POST', '/agent/text-scan', { fbToken: state.fbToken, adAccountId: state.fbAccess.accId, rules: rules, includePaused: q.paused });
-    agentState.textData = r;
-    if (!r.items.length) { agentModal(agHead('✅ Hammasi toza') + '<div style="margin:8px 0">' + r.checked + ' ta reklama tekshirildi — o\'zgartiriladigan matn topilmadi.</div><button style="' + AG_BTN + 'background:#2a2d35;color:#ddd" onclick="agentTools()">↩︎ Asboblar</button>'); return; }
-    var rows = r.items.map(function(it) {
-      return '<div style="border:1px solid #2c2f37;border-radius:10px;padding:8px;margin:6px 0"><label><input type="checkbox" class="t-ad" value="' + esc(it.adId) + '" checked> <b>' + esc(it.name) + '</b> <span style="opacity:.6;font-size:12px">' + esc(it.campaign) + ' · ' + esc(it.status) + '</span></label>' +
-        it.changes.map(function(c) { return '<div style="font-size:12px;margin:4px 0 0 22px"><span style="opacity:.6">' + esc(c.field) + ':</span><div style="color:#ff7675;white-space:pre-wrap">− ' + esc(c.before) + '</div><div style="color:#55efc4;white-space:pre-wrap">+ ' + esc(c.after) + '</div></div>'; }).join('') + '</div>';
-    }).join('');
-    agentModal(agHead('✏️ ' + r.items.length + ' ta reklama o\'zgaradi') + '<div style="opacity:.7;font-size:13px">' + r.checked + ' ta tekshirildi. Matn o\'zgargan reklamalar Meta\'da qayta tekshiruvdan o\'tadi.</div>' + rows +
-      '<div style="margin-top:12px;display:flex;gap:8px"><button style="' + AG_BTN + 'background:#0984e3;color:#fff" onclick="agentTextApply()">✅ Tasdiqlash va o\'zgartirish</button><button style="' + AG_BTN + 'background:#2a2d35;color:#ddd" onclick="agentTextForm()">↩︎ Qoidalarni o\'zgartirish</button></div>');
-  } catch (e) { agErr(e, 'agentTextForm'); }
-}
-async function agentTextApply() {
-  var ids = []; document.querySelectorAll('.t-ad:checked').forEach(function(x) { ids.push(x.value); });
-  if (!ids.length) { showToast('Kamida bitta reklama tanlang', 'warning'); return; }
-  agentModal('<b>⏳ ' + ids.length + ' ta reklama yangilanmoqda...</b>');
-  try {
-    await fbFreshToken();
-    var r = await apiCall('POST', '/agent/text-apply', { fbToken: state.fbToken, planId: agentState.textData.planId, adIds: ids });
-    agentModal(agHead(r.updated ? '✅ ' + r.updated + ' ta reklama yangilandi' : '⚠️ Yangilanmadi') + '<div style="margin:8px 0">' + esc(r.note || '') + '</div>' + (r.errors.length ? '<div style="color:#fdcb6e;font-size:13px">' + r.errors.map(esc).join('<br>') + '</div>' : '') +
-      '<button style="' + AG_BTN + 'background:#2a2d35;color:#ddd;margin-top:10px" onclick="agentTools()">↩︎ Asboblar</button>');
-  } catch (e) { agErr(e, 'agentTextForm'); }
-}
-// --- Budjet ---
-function agentBudgetForm() {
-  var b = agentState.budQ || {};
-  agentModal(agHead('💵 Budjetni tekislash') + '<div style="opacity:.7;margin:6px 0 12px">Faol kampaniyalardagi guruhlarning kunlik budjeti bir xil qilinadi. CBO (kampaniya budjeti) kampaniyalarga tegilmaydi.</div>' +
-    '<div style="display:flex;gap:10px;flex-wrap:wrap"><label style="font-size:13px">Har guruhga kunlik<br><input id="b-per" type="number" min="1" step="any" value="' + esc(b.per || 8) + '" style="' + AG_INP + 'width:120px"></label>' +
-    '<label style="font-size:13px">Kampaniyalar<br><select id="b-obj" style="' + AG_INP + 'width:200px"><option value="OUTCOME_LEADS">Faqat lid kampaniyalari</option><option value="ALL"' + (b.obj === 'ALL' ? ' selected' : '') + '>Barcha faol kampaniyalar</option></select></label></div>' +
-    '<label style="font-size:13px;display:block;margin-top:8px"><input type="checkbox" id="b-paused"' + (b.paused !== false ? ' checked' : '') + '> Faol kampaniya ichidagi to\'xtatilgan guruhlarni ham</label>' +
-    '<div style="margin-top:12px;display:flex;gap:8px"><button style="' + AG_BTN + 'background:#e17055;color:#fff" onclick="agentBudgetScan()">🔍 Tekshirish</button><button style="' + AG_BTN + 'background:#2a2d35;color:#ddd" onclick="agentTools()">↩︎ Orqaga</button></div>');
-}
-async function agentBudgetScan() {
-  var q = { per: parseFloat(agVal('b-per')) || 8, obj: agVal('b-obj') || 'OUTCOME_LEADS', paused: !!(document.getElementById('b-paused') || {}).checked };
-  agentState.budQ = q; agentModal('<b>⏳ Guruhlar tekshirilmoqda...</b>');
-  try {
-    await fbFreshToken();
-    var r = await apiCall('POST', '/agent/budget-scan', { fbToken: state.fbToken, adAccountId: state.fbAccess.accId, perAdset: q.per, objective: q.obj, includePaused: q.paused });
-    agentState.budData = r; var ch = r.items.filter(function(i) { return i.change; });
-    var rows = r.items.map(function(i) { return '<div style="font-size:13px;margin:3px 0">' + (i.change ? '<label><input type="checkbox" class="b-set" value="' + esc(i.adsetId) + '" checked> ' : '<span style="opacity:.5">= ') + esc(i.campaign) + ' / <b>' + esc(i.name) + '</b> <span style="opacity:.6">(' + esc(i.status) + ')</span> — $' + (i.from == null ? '?' : i.from) + (i.change ? ' → <b>$' + i.to + '</b></label>' : '</span>') + '</div>'; }).join('');
-    agentModal(agHead('💵 ' + ch.length + ' ta guruh o\'zgaradi') + '<div style="opacity:.7;font-size:13px;margin-bottom:6px">' + r.campaigns + ' ta faol kampaniya ko\'rildi.</div>' + rows +
-      (r.skipped.length ? '<div style="color:#fdcb6e;font-size:12px;margin-top:8px">Tegilmadi: ' + r.skipped.map(esc).join('; ') + '</div>' : '') +
-      '<div style="margin-top:12px;display:flex;gap:8px">' + (ch.length ? '<button style="' + AG_BTN + 'background:#e17055;color:#fff" onclick="agentBudgetApply()">✅ Tasdiqlash</button>' : '') + '<button style="' + AG_BTN + 'background:#2a2d35;color:#ddd" onclick="agentBudgetForm()">↩︎ Orqaga</button></div>');
-  } catch (e) { agErr(e, 'agentBudgetForm'); }
-}
-async function agentBudgetApply() {
-  var ids = []; document.querySelectorAll('.b-set:checked').forEach(function(x) { ids.push(x.value); });
-  if (!ids.length) { showToast('Kamida bitta guruh tanlang', 'warning'); return; }
-  agentModal('<b>⏳ Budjetlar o\'zgartirilmoqda...</b>');
-  try {
-    await fbFreshToken();
-    var r = await apiCall('POST', '/agent/budget-apply', { fbToken: state.fbToken, planId: agentState.budData.planId, adsetIds: ids });
-    agentModal(agHead('✅ ' + r.updated + ' ta guruh yangilandi') + (r.errors.length ? '<div style="color:#fdcb6e;font-size:13px;margin:8px 0">' + r.errors.map(esc).join('<br>') + '</div>' : '') + '<button style="' + AG_BTN + 'background:#2a2d35;color:#ddd;margin-top:10px" onclick="agentTools()">↩︎ Asboblar</button>');
-  } catch (e) { agErr(e, 'agentBudgetForm'); }
-}
-// --- Videolar ---
-function agentVideosForm() {
-  var v = agentState.vidQ || {};
-  agentModal(agHead('🎬 Videolardan reklama') + '<div style="opacity:.7;margin:6px 0 12px">Media kutubxonadan nomida shu raqamlar bor videolar olinadi (bir xil raqamli bir nechta bo\'lsa — eng yangisi). Guruh sozlamalari, forma va matn namuna kampaniyadan nusxalanadi. Kampaniya <b>to\'xtatilgan holatda</b> yaratiladi.</div>' +
-    '<label style="font-size:13px;display:block">Video raqamlari<br><input id="v-codes" style="' + AG_INP + '" placeholder="283-302 yoki 283,285,290" value="' + esc(v.codes || '') + '"></label>' +
-    '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px"><label style="font-size:13px">Har guruhga video<br><input id="v-per" type="number" min="1" max="10" value="' + esc(v.per || 5) + '" style="' + AG_INP + 'width:100px"></label>' +
-    '<label style="font-size:13px;flex:1">Namuna kampaniya ID <span style="opacity:.6">(bo\'sh — akkauntdagi faol guruhlar)</span><br><input id="v-tpl" style="' + AG_INP + '" value="' + esc(v.tpl || '') + '" placeholder="masalan 120261639549720537"></label></div>' +
-    '<div style="margin-top:12px;display:flex;gap:8px"><button style="' + AG_BTN + 'background:#00b894;color:#fff" onclick="agentVideosScan()">🔍 Videolarni topish</button><button style="' + AG_BTN + 'background:#2a2d35;color:#ddd" onclick="agentTools()">↩︎ Orqaga</button></div>');
-}
-async function agentVideosScan() {
-  var q = { codes: agVal('v-codes'), per: agVal('v-per') || 5, tpl: agVal('v-tpl') };
-  if (!q.codes) { showToast('Video raqamlarini kiriting', 'warning'); return; }
-  agentState.vidQ = q; agentModal('<b>⏳ Kutubxona va namuna guruhlar o\'qilmoqda...</b>');
-  try {
-    await fbFreshToken();
-    var r = await apiCall('POST', '/agent/videos-scan', { fbToken: state.fbToken, adAccountId: state.fbAccess.accId, codes: q.codes, perGroup: q.per, templateCampaignId: q.tpl });
-    agentState.vidData = r; agentRenderVideos();
-  } catch (e) { agErr(e, 'agentVideosForm'); }
-}
-function agentRenderVideos() {
-  var r = agentState.vidData, bad = r.groups.some(function(g) { return g.placeholder; });
-  var gs = r.groups.map(function(g, i) {
-    return '<div style="border:1px solid #2c2f37;border-radius:10px;padding:8px;margin:6px 0"><b>' + (i + 1) + '. ' + esc(g.newName) + '</b><div style="font-size:12px;opacity:.7">Namuna: ' + esc(g.templateAdset) + ' · matn: ' + esc(g.templateAd) + '</div>' +
-      (g.placeholder ? '<div style="color:#ff7675;font-size:12px">⚠️ Namuna matnida [...] qolip bor — avval ✏️ Matn asbobi bilan tuzating</div>' : '') +
-      '<div style="font-size:13px;margin-top:4px">' + g.videos.map(function(v) { return '<span style="display:inline-block;background:#2a2d35;border-radius:6px;padding:2px 6px;margin:2px">Vid ' + v.code + ' <span style="opacity:.6">' + esc(v.created.replace('T', ' ')) + ' · ' + v.length + 's</span></span>'; }).join('') + '</div></div>';
-  }).join('');
-  agentModal(agHead('🎬 ' + r.found + ' ta video → ' + r.groups.length + ' ta guruh') +
-    (r.missing.length ? '<div style="color:#fdcb6e;font-size:13px">Topilmadi: ' + r.missing.join(', ') + '</div>' : '') +
-    (r.duplicates.length ? '<div style="opacity:.7;font-size:12px">Bir nechta nusxasi bor (eng yangisi olindi): ' + r.duplicates.join(', ') + '</div>' : '') + gs +
-    '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px"><label style="font-size:13px">Har guruhga kunlik (' + esc(r.currency) + ')<br><input id="v-bud" type="number" min="1" step="any" value="' + esc(r.perAdset || 8) + '" style="' + AG_INP + 'width:110px"></label>' +
-    '<label style="font-size:13px">Reklama nomi<br><input id="v-adname" value="Vid {code}" style="' + AG_INP + 'width:150px"></label>' +
-    '<label style="font-size:13px;flex:1">Kampaniya nomi<br><input id="v-cname" style="' + AG_INP + '" value="Lead-' + esc(agDay(0).split('-').reverse().join('.')) + '"></label></div>' +
-    '<div style="margin-top:12px;display:flex;gap:8px">' + (bad ? '' : '<button style="' + AG_BTN + 'background:#00b894;color:#fff" onclick="agentVideosLaunch()">✅ Kampaniya yaratish (to\'xtatilgan)</button>') + '<button style="' + AG_BTN + 'background:#2a2d35;color:#ddd" onclick="agentVideosForm()">↩︎ Orqaga</button></div>');
-}
-async function agentVideosLaunch() {
-  var per = parseFloat(agVal('v-bud')) || 8, adName = agVal('v-adname') || 'Vid {code}', cname = agVal('v-cname'); // oyna yangilanishidan OLDIN
-  agentModal('<b>⏳ Kampaniya yaratilmoqda...</b><div style="opacity:.7;margin-top:8px">To\'xtatilgan holatda. Meta qo\'shadigan begona videolar o\'chiriladi.</div>');
-  try {
-    await fbFreshToken();
-    var r = await apiCall('POST', '/agent/videos-launch', { fbToken: state.fbToken, planId: agentState.vidData.planId, perAdset: per, adName: adName, campaignName: cname });
-    agentState.result = r; agentRenderResult(r);
-  } catch (e) { agErr(e, 'agentRenderVideos'); }
-}
-// ===== v2.11 ASBOBLAR =====
-function agBack(fn) { return '<button style="' + AG_BTN + 'background:#2a2d35;color:#ddd" onclick="' + (fn || 'agentTools') + '()">↩︎ Orqaga</button>'; }
-function agBtn(txt, fn, col) { return '<button style="' + AG_BTN + 'background:' + (col || '#6c5ce7') + ';color:#fff" onclick="' + fn + '">' + txt + '</button>'; }
-async function agCall(path, body, back) { await fbFreshToken(); try { return await apiCall('POST', path, Object.assign({ fbToken: state.fbToken, adAccountId: state.fbAccess.accId }, body || {})); } catch (e) { agErr(e, back || 'agentTools'); return null; } }
-function agOpts(list, val, lab) { return list.map(function(x) { return '<option value="' + esc(x[val]) + '">' + esc(lab(x)) + '</option>'; }).join(''); }
-// --- Forma va kampaniyani boshqa sahifaga ---
-async function agentPageForm() {
-  agentModal('<b>⏳ Sahifalar o\'qilmoqda...</b>');
-  var p = await agCall('/agent/pages'); if (!p) return; agentState.pages = p.pages;
-  var c = await agCall('/agent/campaigns'); if (!c) return; agentState.camps = c.campaigns;
-  var po = agOpts(p.pages, 'id', function(x) { return x.name + (x.ig ? ' (@' + x.ig + ')' : ' (Instagram ulanmagan)'); });
-  agentModal(agHead('📄 Boshqa sahifadan reklama') + '<div style="opacity:.7;margin:6px 0 12px">1) Formani yangi sahifaga nusxalaydi. 2) Kampaniyani o\'sha sahifadan chiqadigan qilib to\'xtatilgan holatda nusxalaydi (guruhlar, videolar, matn bir xil).</div>' +
-    '<b>1. Forma nusxasi</b><div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0"><label style="font-size:13px;flex:1">Manba sahifa<br><select id="pf-src" style="' + AG_INP + '" onchange="agentPageForms()">' + po + '</select></label><label style="font-size:13px;flex:1">Forma<br><select id="pf-form" style="' + AG_INP + '"><option>—</option></select></label></div>' +
-    '<div style="display:flex;gap:8px;flex-wrap:wrap"><label style="font-size:13px;flex:1">Yangi sahifa<br><select id="pf-dst" style="' + AG_INP + '">' + po + '</select></label><label style="font-size:13px;flex:1">Yangi forma nomi<br><input id="pf-name" style="' + AG_INP + '" placeholder="bo\'sh — «nomi (nusxa)»"></label></div>' +
-    '<div style="margin:8px 0">' + agBtn('📋 Formani nusxalash', 'agentFormCopy()', '#0984e3') + '</div><div id="pf-res" style="font-size:13px"></div>' +
-    '<b style="display:block;margin-top:12px">2. Kampaniyani yangi sahifaga</b><label style="font-size:13px;display:block;margin-top:6px">Kampaniya<br><select id="pf-camp" style="' + AG_INP + '">' + agOpts(c.campaigns, 'id', function(x) { return x.name + ' · ' + x.status + ' · ' + x.leads90 + ' lid'; }) + '</select></label>' +
-    '<label style="font-size:13px;display:block;margin-top:6px">Yangi kampaniya nomi<br><input id="pf-cname" style="' + AG_INP + '" placeholder="bo\'sh — «nomi — yangi sahifa»"></label>' +
-    '<div style="font-size:12px;opacity:.7;margin-top:4px">Yangi sahifa va forma yuqoridan olinadi (forma nusxasini avval yarating yoki yangi sahifadagi formani tanlang).</div>' +
-    '<div style="margin-top:10px;display:flex;gap:8px">' + agBtn('✅ Kampaniyani nusxalash (to\'xtatilgan)', 'agentCampCopy()', '#00b894') + agBack() + '</div>');
-  agentPageForms();
-}
-async function agentPageForms() {
-  var sel = document.getElementById('pf-form'); if (!sel) return; sel.innerHTML = '<option>⏳</option>';
-  try { await fbFreshToken(); var r = await apiCall('POST', '/agent/forms', { fbToken: state.fbToken, pageId: agVal('pf-src') });
-    sel.innerHTML = r.forms.length ? agOpts(r.forms, 'id', function(x) { return x.name + ' (' + x.created + ')'; }) : '<option value="">Faol forma yo\'q</option>'; } catch (e) { sel.innerHTML = '<option value="">' + esc(e.message) + '</option>'; }
-}
-async function agentFormCopy() {
-  var b = { sourcePageId: agVal('pf-src'), formId: agVal('pf-form'), targetPageId: agVal('pf-dst'), name: agVal('pf-name') }, el = document.getElementById('pf-res');
-  if (!b.formId) { showToast('Forma tanlang', 'warning'); return; } if (b.sourcePageId === b.targetPageId) { showToast('Yangi sahifa boshqa bo\'lishi kerak', 'warning'); return; }
-  el.textContent = '⏳ Nusxalanmoqda...';
-  try { await fbFreshToken(); var r = await apiCall('POST', '/agent/form-copy', Object.assign({ fbToken: state.fbToken }, b)); agentState.newForm = r.form;
-    el.innerHTML = '✅ Yaratildi: <b>' + esc(r.form.name) + '</b> (' + r.form.questions + ' ta savol, ID ' + esc(r.form.id) + ')'; } catch (e) { el.innerHTML = '<span style="color:#ff7675">❌ ' + esc(e.message) + '</span>'; }
-}
-async function agentCampCopy() {
-  var dst = agVal('pf-dst'), camp = agVal('pf-camp'), name = agVal('pf-cname');
-  var form = agentState.newForm ? agentState.newForm.id : '';
-  if (!form) { var f = prompt('Yangi sahifadagi forma ID (formani nusxalamagan bo\'lsangiz). Lid formasi bo\'lmasa — bo\'sh qoldiring:', ''); if (f === null) return; form = (f || '').trim(); }
-  agentModal('<b>⏳ Kampaniya nusxalanmoqda...</b>');
-  var r = await agCall('/agent/campaign-copy', { campaignId: camp, targetPageId: dst, formId: form, campaignName: name }, 'agentPageForm'); if (!r) return;
-  agentState.result = r; agentRenderResult(r);
-}
-// --- Rad etilganlar ---
-async function agentRejected() {
-  agentModal('<b>⏳ Rad etilgan reklamalar qidirilmoqda...</b>');
-  var r = await agCall('/agent/rejected-scan', { onlyLive: true }); if (!r) return; agentState.rej = r;
-  if (!r.items.length) { agentModal(agHead('✅ Rad etilgan reklama yo\'q') + agBack()); return; }
-  agentModal(agHead('🚫 ' + r.items.length + ' ta rad etilgan reklama') + (r.note ? '<div style="opacity:.7;font-size:12px">' + esc(r.note) + '</div>' : '') +
-    r.items.map(function(it, i) { return '<div style="border:1px solid #2c2f37;border-radius:10px;padding:8px;margin:8px 0"><b>' + esc(it.name) + '</b> <span style="opacity:.6;font-size:12px">' + esc(it.campaign) + ' · ' + esc(it.status) + '</span>' +
-      (it.reasons.length ? '<div style="color:#ff7675;font-size:12px">Meta: ' + it.reasons.map(esc).join('; ') + '</div>' : '') +
-      (it.hints.length ? '<div style="color:#fdcb6e;font-size:12px">Ehtimoliy sabab: ' + it.hints.map(esc).join('; ') + '</div>' : '') +
-      '<div style="font-size:12px;opacity:.7;margin-top:4px">Mashhur odam ismi, "kafolat", yopiq guruh havolasi bo\'lsa — olib tashlang.</div>' +
-      '<label style="font-size:12px">Sarlavha<input id="rj-t' + i + '" style="' + AG_INP + '" value="' + esc(it.title) + '"></label>' +
-      '<label style="font-size:12px">Matn<textarea id="rj-b' + i + '" rows="5" style="' + AG_INP + '">' + esc(it.body) + '</textarea></label>' +
-      '<label style="font-size:12px">Havola<input id="rj-l' + i + '" style="' + AG_INP + '" value="' + esc(it.link) + '"></label>' +
-      '<div style="margin-top:6px">' + agBtn('✅ Yangi reklama ochish (eskisi to\'xtatiladi)', 'agentRejFix(' + i + ')', '#00b894') + '</div><div id="rj-r' + i + '" style="font-size:13px"></div></div>'; }).join('') + agBack());
-}
-async function agentRejFix(i) {
-  var it = agentState.rej.items[i], el = document.getElementById('rj-r' + i);
-  var b = { planId: agentState.rej.planId, adId: it.id, title: agVal('rj-t' + i), body: (document.getElementById('rj-b' + i) || {}).value || '', link: agVal('rj-l' + i) };
-  el.textContent = '⏳...';
-  try { await fbFreshToken(); var r = await apiCall('POST', '/agent/rejected-fix', Object.assign({ fbToken: state.fbToken }, b)); el.innerHTML = '✅ <b>' + esc(r.name) + '</b> yaratildi. ' + esc(r.note); } catch (e) { el.innerHTML = '<span style="color:#ff7675">❌ ' + esc(e.message) + '</span>'; }
-}
-// --- Hisobot ---
-async function agentReportForm() {
-  agentModal('<b>⏳ Kampaniyalar o\'qilmoqda...</b>');
-  var c = await agCall('/agent/campaigns'); if (!c) return; agentState.camps = c.campaigns;
-  agentModal(agHead('📊 Lid hisoboti') + '<div style="opacity:.7;margin:6px 0">Belgilangan kampaniyalar bo\'yicha kunlik lid: eng ko\'p, eng kam (faqat reklama ishlagan kunlar), o\'rtacha, lid narxi. Bugungi tugamagan kun alohida ko\'rsatiladi.</div>' +
-    '<div style="max-height:260px;overflow:auto;border:1px solid #2c2f37;border-radius:8px;padding:6px">' + c.campaigns.map(function(x) { return '<label style="display:block;font-size:13px"><input type="checkbox" class="rp-c" value="' + esc(x.id) + '"> ' + esc(x.name) + ' <span style="opacity:.6">· ' + esc(x.status) + ' · ' + x.leads90 + ' lid · $' + x.spend90 + '</span></label>'; }).join('') + '</div>' +
-    '<div style="display:flex;gap:10px;margin-top:8px"><label style="font-size:13px">Dan (bo\'sh — boshidan)<br><input id="rp-s" type="date" style="' + AG_INP + 'width:160px"></label><label style="font-size:13px">Gacha<br><input id="rp-u" type="date" style="' + AG_INP + 'width:160px"></label></div>' +
-    '<div style="margin-top:10px;display:flex;gap:8px">' + agBtn('📊 Hisobot', 'agentReport()', '#0984e3') + agBack() + '</div>');
-}
-async function agentReport() {
-  var ids = []; document.querySelectorAll('.rp-c:checked').forEach(function(x) { ids.push(x.value); });
-  if (!ids.length) { showToast('Kamida bitta kampaniya belgilang', 'warning'); return; }
-  var s = agVal('rp-s'), u = agVal('rp-u'); agentModal('<b>⏳ Hisoblanmoqda...</b>');
-  var r = await agCall('/agent/report', { campaignIds: ids, since: s, until: u }, 'agentReportForm'); if (!r) return;
-  if (!r.days.length) { agentModal(agHead('Natija yo\'q') + esc(r.note || '') + agBack('agentReportForm')); return; }
-  var T = 'style="padding:3px 8px;border-bottom:1px solid #2c2f37;text-align:left"';
-  agentModal(agHead('📊 ' + esc(r.from) + ' — ' + esc(r.to)) +
-    '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0">' +
-    [['Jami lid', r.totalLeads], ['Sarf', '$' + r.totalSpend], ['Lid narxi', '$' + r.cpl], ['Kuniga o\'rtacha', r.avgPerDay], ['🔝 Eng ko\'p', r.max.leads + ' · ' + r.max.date], ['🔻 Eng kam', r.min.leads + ' · ' + r.min.date]].map(function(k) { return '<div style="background:#0f1115;border-radius:8px;padding:8px"><div style="opacity:.6;font-size:12px">' + k[0] + '</div><b style="font-size:16px">' + esc(k[1]) + '</b></div>'; }).join('') + '</div>' +
-    '<div style="font-size:12px;opacity:.7">' + r.activeDays + ' ta aktiv kun' + (r.today ? ' · bugun hozircha: ' + r.today.leads + ' lid, $' + r.today.spend : '') + '</div>' +
-    '<b style="display:block;margin-top:10px">Kampaniyalar</b><table style="width:100%;border-collapse:collapse;font-size:13px"><tr><th ' + T + '>Kampaniya</th><th ' + T + '>Lid</th><th ' + T + '>Sarf</th><th ' + T + '>CPL</th><th ' + T + '>Kun</th><th ' + T + '>O\'rt.</th></tr>' +
-    r.campaigns.map(function(c) { return '<tr><td ' + T + '>' + esc(c.name) + '</td><td ' + T + '>' + c.leads + '</td><td ' + T + '>$' + c.spend + '</td><td ' + T + '>' + (c.cpl == null ? '—' : '$' + c.cpl) + '</td><td ' + T + '>' + c.days + '</td><td ' + T + '>' + c.avg + '</td></tr>'; }).join('') + '</table>' +
-    '<b style="display:block;margin-top:10px">Kunma-kun</b><div style="max-height:240px;overflow:auto"><table style="width:100%;border-collapse:collapse;font-size:13px">' +
-    r.days.map(function(d) { return '<tr><td ' + T + '>' + esc(d.date) + '</td><td ' + T + '><b>' + d.leads + '</b></td><td ' + T + '>$' + d.spend + '</td><td ' + T + '>' + (d.cpl == null ? '—' : '$' + d.cpl) + '</td></tr>'; }).join('') + '</table></div>' +
-    '<div style="margin-top:10px">' + agBack('agentReportForm') + '</div>');
-}
-// --- O'zgarishlar tarixi ---
-async function agentActivityForm() {
-  agentModal('<b>⏳ Kampaniyalar o\'qilmoqda...</b>');
-  var c = await agCall('/agent/campaigns'); if (!c) return;
-  agentModal(agHead('🕓 O\'zgarishlar tarixi') + '<label style="font-size:13px;display:block">Kampaniya<br><select id="ac-c" style="' + AG_INP + '"><option value="">Butun akkaunt</option>' + agOpts(c.campaigns, 'id', function(x) { return x.name + ' · ' + x.status; }) + '</select></label>' +
-    '<label style="font-size:13px">Necha kun<br><input id="ac-d" type="number" value="30" min="1" max="90" style="' + AG_INP + 'width:100px"></label><div style="margin-top:10px;display:flex;gap:8px">' + agBtn('🔍 Ko\'rish', 'agentActivity()', '#0984e3') + agBack() + '</div>');
-}
-function agTime(t) { var d = new Date(new Date(t).getTime() + 5 * 3600e3); return d.toISOString().slice(0, 16).replace('T', ' '); }
-async function agentActivity() {
-  var b = { campaignId: agVal('ac-c'), days: agVal('ac-d') }; agentModal('<b>⏳ Tarix o\'qilmoqda...</b>');
-  var r = await agCall('/agent/activity', b, 'agentActivityForm'); if (!r) return;
-  agentModal(agHead('🕓 Oxirgi ' + r.days + ' kun') + (r.last ? '<div style="background:#0f1115;border-radius:8px;padding:10px;margin:8px 0">Oxirgi o\'zgarish: <b>' + esc(agTime(r.last.time)) + '</b> (Toshkent) — ' + esc(r.last.actor) + '<br>' + esc(r.last.what) + ': ' + esc(r.last.object) + (r.last.change ? '<br><span style="opacity:.75">' + esc(r.last.change) + '</span>' : '') + '</div>' : '<div style="margin:8px 0">Bu davrda odam qilgan o\'zgarish yo\'q.</div>') +
-    '<div style="font-size:12px;opacity:.7">Jami yozuv: ' + r.total + ', shundan odamlar: ' + r.human + ' (qolgani Meta\'ning avtomatik yozuvlari)</div>' +
-    r.sessions.map(function(s) { return '<div style="border:1px solid #2c2f37;border-radius:10px;padding:8px;margin:6px 0;font-size:13px"><b>' + esc(agTime(s.from)) + ' – ' + esc(agTime(s.to).slice(11)) + '</b> · ' + esc(s.actors.join(', ')) + ' · ' + s.count + ' ta amal<div style="opacity:.75">' + Object.keys(s.summary).map(function(k) { return esc(k) + ': ' + s.summary[k]; }).join(' · ') + '</div></div>'; }).join('') + agBack('agentActivityForm'));
-}
-// --- Piksel ---
-function agentPixelForm() {
-  agentModal(agHead('🎯 Piksel tekshiruvi') + '<label style="font-size:13px;display:block">Sayt manzili (ixtiyoriy — saytdagi kod ham tekshiriladi)<br><input id="px-u" style="' + AG_INP + '" placeholder="https://edenfit.uz"></label><div style="margin-top:10px;display:flex;gap:8px">' + agBtn('🔍 Tekshirish', 'agentPixel()', '#0984e3') + agBack() + '</div>');
-}
-async function agentPixel() {
-  var u = agVal('px-u'); agentModal('<b>⏳ Piksel tekshirilmoqda...</b>');
-  var r = await agCall('/agent/pixel-check', { url: u }, 'agentPixelForm'); if (!r) return;
-  var ev = function(o) { return Object.keys(o).sort(function(a, b) { return o[b] - o[a]; }).map(function(k) { return esc(k) + ': <b>' + o[k] + '</b>'; }).join(' · ') || '—'; };
-  agentModal(agHead('🎯 Piksel') + (r.tips.length ? '<div style="background:#2d2410;border-radius:8px;padding:8px;margin:8px 0;font-size:13px">' + r.tips.map(function(t) { return '⚠️ ' + esc(t); }).join('<br>') + '</div>' : '<div style="margin:8px 0">✅ Muammo topilmadi</div>') +
-    r.pixels.map(function(p) { return '<div style="border:1px solid #2c2f37;border-radius:10px;padding:8px;margin:6px 0;font-size:13px"><b>' + esc(p.name) + '</b> <span style="opacity:.6">' + esc(p.id) + ' · ' + esc(p.owner) + '</span><br>Oxirgi hodisa: ' + (p.lastFired ? esc(agTime(p.lastFired)) : 'hech qachon') + ' · Advanced Matching: ' + (p.aam ? '✅' : '❌ ' + '<a href="#" onclick="agentPixelAam(\'' + esc(p.id) + '\');return false">yoqish</a>') +
-      '<br>7 kun: ' + ev(p.events7) + '<br>28 kun: ' + ev(p.events28) + '<br>Domenlar: ' + ev(p.hosts) + '<br>Manba: ' + ev(p.sources) + '</div>'; }).join('') +
-    (r.site ? '<div style="font-size:13px">Sayt: ' + (r.site.error ? esc(r.site.error) : 'piksel ' + esc((r.site.pixelIds || []).join(', ') || 'topilmadi') + ' · hodisalar: ' + esc((r.site.events || []).join(', ') || '—') + (r.site.gtm ? ' · GTM bor' : '')) + '</div>' : '') + agBack('agentPixelForm'));
-}
-async function agentPixelAam(id) { try { await fbFreshToken(); await apiCall('POST', '/agent/pixel-aam', { fbToken: state.fbToken, pixelId: id }); showToast('✅ Advanced Matching yoqildi'); agentPixel(); } catch (e) { showToast(e.message, 'warning'); } }
-// --- Begona videolar ---
-async function agentRelated() {
-  agentModal('<b>⏳ Ishlab turgan reklamalar tekshirilmoqda...</b>');
-  var r = await agCall('/agent/related-scan'); if (!r) return; agentState.rel = r;
-  if (!r.items.length) { agentModal(agHead('✅ Begona video yo\'q') + '<div style="margin:8px 0">' + r.checked + ' ta reklama tekshirildi.</div>' + agBack()); return; }
-  agentModal(agHead('🧹 ' + r.items.length + ' ta reklamada Meta qo\'shgan video bor') + r.items.map(function(i) { return '<label style="display:block;font-size:13px"><input type="checkbox" class="rl-a" value="' + esc(i.adId) + '" checked> ' + esc(i.name) + ' <span style="opacity:.6">· ' + esc(i.campaign) + ' · ' + i.count + ' ta video</span></label>'; }).join('') +
-    '<div style="font-size:12px;opacity:.7;margin-top:6px">Tozalangan reklama Meta\'da qayta tekshiruvdan o\'tadi.</div><div style="margin-top:10px;display:flex;gap:8px">' + agBtn('🧹 Tozalash', 'agentRelatedApply()', '#e17055') + agBack() + '</div>');
-}
-async function agentRelatedApply() {
-  var ids = []; document.querySelectorAll('.rl-a:checked').forEach(function(x) { ids.push(x.value); }); if (!ids.length) return;
-  agentModal('<b>⏳ Tozalanmoqda...</b>');
-  var r = await agCall('/agent/related-apply', { planId: agentState.rel.planId, adIds: ids }); if (!r) return;
-  agentModal(agHead('✅ ' + r.cleaned + ' ta reklama tozalandi (' + r.removed + ' ta video)') + (r.errors.length ? '<div style="color:#fdcb6e;font-size:13px">' + r.errors.map(esc).join('<br>') + '</div>' : '') + '<div style="margin:6px 0">' + esc(r.note) + '</div>' + agBack());
-}
-// ===== 4-KUN KUZATUVI =====
-async function agentWatch() {
-  agentModal('<b>⏳ Kuzatuv sozlamalari o\'qilmoqda...</b>');
-  try { await fbFreshToken();
-    var w = await apiCall('GET', '/watch'); var a = await apiCall('POST', '/watch/accounts', { fbToken: state.fbToken }); agentState.watch = w; agentState.watchAcc = a.accounts;
-    if (w.secretOk && !w.tokenOk) { try { await apiCall('POST', '/watch/token', { fbToken: state.fbToken }); w = await apiCall('GET', '/watch'); agentState.watch = w; } catch (e) {} }
-    agentWatchRender();
-  } catch (e) { agErr(e, 'agentTools'); }
-}
-function agentWatchRender() {
-  var w = agentState.watch, acc = agentState.watchAcc || [], c = w.cfg || {};
-  var st = function(ok, y, n) { return ok ? '✅ ' + y : '❌ ' + n; };
-  agentModal(agHead('⏰ 4-kun kuzatuvi') +
-    '<div style="opacity:.75;margin:6px 0 10px;font-size:13px">Belgilangan akkauntlarda yangi yoqilgan kampaniyalar o\'zi topiladi. <b>' + (c.days || 4) + '-kuni soat ' + (c.hour || 20) + ':00</b> da (Toshkent) "bugun 23:59 dan keyin ' + (c.days || 4) + ' kun to\'ladi" deb, yoqilgan kundan beri har bir kampaniya va guruh qanday ishlagani — lid narxi oshyaptimi, o\'ynayaptimi yoki arzonlashyaptimi — hisobot yuboriladi. Sayt yopiq bo\'lsa ham ishlaydi.</div>' +
-    '<div style="font-size:13px;background:#0f1115;border-radius:8px;padding:8px">' + st(w.secretOk, 'Server sozlangan', 'Serverda FB_APP_SECRET yo\'q (Render → Environment)') + '<br>' +
-    st(w.tokenOk, 'Facebook ruxsati saqlangan' + (w.tokenExp ? ' (' + esc(String(w.tokenExp).slice(0, 10)) + ' gacha)' : ''), 'Facebook ruxsati saqlanmagan') + '<br>' +
-    (c.tgChatId ? '✅ Telegram ulangan' : (w.tgOk ? '⚪ Telegram ulanmagan — <a href="#" onclick="agentTgLink();return false">ulash</a>' : '⚪ Telegram bot sozlanmagan — hisobot email\'ga: ' + esc(c.email || w.email || '—'))) + '<span id="w-tg"></span></div>' +
-    '<b style="display:block;margin-top:10px">Kuzatiladigan akkauntlar</b><div style="max-height:200px;overflow:auto">' + acc.map(function(x) { return '<label style="display:block;font-size:13px"><input type="checkbox" class="w-acc" value="' + esc(x.id) + '"' + ((c.accounts || []).indexOf(x.id) >= 0 ? ' checked' : '') + '> ' + esc(x.name) + '</label>'; }).join('') + '</div>' +
-    '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px"><label style="font-size:13px">Necha kunda<br><input id="w-days" type="number" min="2" max="14" value="' + (c.days || 4) + '" style="' + AG_INP + 'width:90px"></label><label style="font-size:13px">Soat<br><input id="w-hour" type="number" min="0" max="23" value="' + (c.hour != null ? c.hour : 20) + '" style="' + AG_INP + 'width:90px"></label><label style="font-size:13px;flex:1">Email (zaxira)<br><input id="w-email" style="' + AG_INP + '" value="' + esc(c.email || w.email || '') + '"></label></div>' +
-    '<label style="display:block;margin-top:8px"><input type="checkbox" id="w-on"' + (c.enabled ? ' checked' : '') + '> <b>Kuzatuv yoqilgan</b></label>' +
-    '<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">' + agBtn('💾 Saqlash', 'agentWatchSave()', '#00b894') + agBack() + '</div>' +
-    (w.items && w.items.length ? '<b style="display:block;margin-top:12px">Kuzatuvdagi kampaniyalar</b>' + w.items.map(function(i, k) { return '<div style="font-size:13px;border-bottom:1px solid #2c2f37;padding:4px 0">' + esc(i.name || i.campaign_id) + ' · yoqilgan ' + esc(i.start_day) + ' · hisobot: <b>' + esc(i.notifyAt) + '</b> · ' + ({ watch: '⏳ kutilmoqda', sent: '✅ yuborildi', failed: '❌ yuborilmadi', missed: '⚪ o\'tib ketdi' }[i.status] || esc(i.status)) + ' · <a href="#" onclick="agentWatchTest(' + k + ');return false">hozir ko\'rish</a></div>'; }).join('') : '<div style="font-size:12px;opacity:.6;margin-top:10px">Hozircha kuzatuvda kampaniya yo\'q — saqlagandan keyin bir necha daqiqada topiladi.</div>') + '<pre id="w-prev" style="white-space:pre-wrap;font-size:12px;margin-top:8px"></pre>');
-}
-async function agentWatchSave() {
-  var acc = []; document.querySelectorAll('.w-acc:checked').forEach(function(x) { acc.push(x.value); });
-  var b = { enabled: !!(document.getElementById('w-on') || {}).checked, accounts: acc, days: agVal('w-days'), hour: agVal('w-hour'), email: agVal('w-email') };
-  try { await fbFreshToken(); if (b.enabled) await apiCall('POST', '/watch/token', { fbToken: state.fbToken }); await apiCall('PUT', '/watch', b); showToast('✅ Saqlandi'); localStorage.setItem('ait_watch_tok', String(Date.now())); agentWatch(); } catch (e) { showToast(e.message, 'warning'); }
-}
-async function agentTgLink() {
-  try { var r = await apiCall('POST', '/watch/tg-link', {}); var el = document.getElementById('w-tg');
-    el.innerHTML = '<br>1) <a href="' + esc(r.url) + '" target="_blank">@' + esc(r.bot) + '</a> ni oching va <b>Start</b> bosing. 2) <a href="#" onclick="agentTgCheck();return false">Tekshirish</a>';
-    window.open(r.url, '_blank'); } catch (e) { showToast(e.message, 'warning'); }
-}
-async function agentTgCheck() { try { var r = await apiCall('POST', '/watch/tg-check', {}); if (r.linked) { showToast('✅ Telegram ulandi'); agentWatch(); } else showToast('Botga hali Start bosilmadi', 'warning'); } catch (e) { showToast(e.message, 'warning'); } }
-async function agentWatchTest(k) {
-  var i = agentState.watch.items[k], el = document.getElementById('w-prev'); el.textContent = '⏳...';
-  try { await fbFreshToken(); var r = await apiCall('POST', '/watch/test', { fbToken: state.fbToken, adAccountId: i.act, campaignId: i.campaign_id, startDay: i.start_day }); el.textContent = r.text; } catch (e) { el.textContent = '❌ ' + e.message; }
-}
-async function agentStyle() {
-  agentModal('<b>⏳ Uslub yuklanmoqda...</b>');
-  var st;
-  try { st = (await apiCall('GET', '/agent/style')).style; }
-  catch (e) { agentModal('<b>❌ Uslub yuklanmadi</b><div style="margin:8px 0">' + esc(e.message) + '</div><button style="' + AG_BTN + 'background:#6c5ce7;color:#fff" onclick="agentOpen()">Orqaga</button>'); return; }
-  var row = function(lbl, inner, hint) { return '<div style="margin:10px 0"><div style="font-size:13px;margin-bottom:4px"><b>' + lbl + '</b>' + (hint ? ' <span style="opacity:.6;font-size:12px">' + hint + '</span>' : '') + '</div>' + inner + '</div>'; };
-  var num = function(id, v, w) { return '<input id="' + id + '" type="number" step="any" value="' + esc(v) + '" style="' + AG_INP + 'width:' + (w || 110) + 'px;display:inline-block">'; };
-  agentModal('<div style="display:flex;justify-content:space-between"><b style="font-size:17px">⚙️ Mening uslubim</b><span style="cursor:pointer;font-size:20px" onclick="agentClose()">✕</span></div>' +
-    '<div style="opacity:.7;margin:6px 0">Bu qoidalar har buyruqda qo\'llanadi va <b>Hayot aka metodikasidan ustun</b>. Buyruqda boshqacha aytsangiz — buyruq ustun. Standart qiymatlar Petra va SD kabinetlaringizdagi reklamalardan olingan.</div>' +
-    row('Rejim', '<select id="st-mode" style="' + AG_INP + '"><option value="standard"' + (st.mode === 'standard' ? ' selected' : '') + '>Standart — namuna guruh auditoriyasi, har xabar = 1 guruh</option><option value="golden"' + (st.mode === 'golden' ? ' selected' : '') + '>Oltin nisbat (Hayot aka) — Broad + yaqin auditoriyalar × xabarlar</option></select>') +
-    row('Har guruhga kunlik byudjet ($)', num('st-budget', st.perAdsetBudget)) +
-    row('Yosh', num('st-amin', st.ageMin, 80) + ' — ' + num('st-amax', st.ageMax, 80)) +
-    row('Broad guruhda Advantage auditoriya', '<label><input type="checkbox" id="st-adv"' + (st.advantageAudience ? ' checked' : '') + '> yoqilgan</label>') +
-    row('Oltin nisbatda qo\'shimcha auditoriyalar soni', num('st-auds', st.audiences, 80), '0–4, Broad + shuncha') +
-    row('Xabarlar soni', num('st-msgs', st.messages, 80), '1–5') +
-    row('Har guruhda video', num('st-vids', st.videos, 80), '1–6') +
-    row('Kampaniya nomi', '<input id="st-nc" style="' + AG_INP + '" value="' + esc(st.nameCampaign) + '">', '{date}') +
-    row('Guruh nomi', '<input id="st-na" style="' + AG_INP + '" value="' + esc(st.nameAdset) + '">', '{aud} {budget} {age} {date}') +
-    row('E\'lon nomi', '<input id="st-nad" style="' + AG_INP + '" value="' + esc(st.nameAd) + '">', '{v}=video, {m}=xabar raqami') +
-    row('Matn yozish qoidalari', '<textarea id="st-copy" rows="4" style="' + AG_INP + '">' + esc(st.copyRules) + '</textarea>') +
-    row('Qo\'shimcha qoidalar', '<textarea id="st-rules" rows="3" style="' + AG_INP + '" placeholder="Masalan: narxni har doim kunlikka bo\'lib yoz; \'bepul\' so\'zini ishlatma">' + esc(st.rules) + '</textarea>') +
-    '<div style="margin-top:14px;display:flex;gap:8px"><button style="' + AG_BTN + 'background:#00b894;color:#fff" onclick="agentStyleSave()">💾 Saqlash</button><button style="' + AG_BTN + 'background:#2a2d35;color:#ddd" onclick="agentOpen()">↩︎ Orqaga</button></div>');
-}
-async function agentStyleSave() {
-  var g = function(id) { return (document.getElementById(id) || {}).value; };
-  var style = { mode: g('st-mode'), perAdsetBudget: g('st-budget'), ageMin: g('st-amin'), ageMax: g('st-amax'), advantageAudience: !!(document.getElementById('st-adv') || {}).checked,
-    audiences: g('st-auds'), messages: g('st-msgs'), videos: g('st-vids'), nameCampaign: g('st-nc'), nameAdset: g('st-na'), nameAd: g('st-nad'), copyRules: g('st-copy'), rules: g('st-rules') };
-  try { await apiCall('PUT', '/agent/style', { style: style }); showToast('✅ Uslub saqlandi'); agentOpen(); }
-  catch (e) { showToast(e.message, 'warning'); }
+    '<div style="opacity:.7;margin:6px 0 12px">Akkaunt: ' + esc(state.fbAccess.accId) + '. Bot aktiv reklamangizdan maqsad, auditoriya va tugmani nusxalaydi, matnlaringiz uslubida 5 ta xabar yozadi va kampaniyani <b>to\'xtatilgan holatda</b> tayyorlaydi. Siz tasdiqlamaguncha pul sarflanmaydi.</div>' +
+    '<textarea id="agent-cmd" rows="4" style="' + AG_INP + '" placeholder="Masalan: oxirgi 4 ta videoni ol, aktiv lid reklamamdagi matnlar uslubida yoz va shu maqsadda reklama tayyorla, kuniga 20$">' + esc(agentState.lastCmd || '') + '</textarea>' +
+    '<div style="margin-top:12px;display:flex;gap:8px"><button style="' + AG_BTN + 'background:#6c5ce7;color:#fff" onclick="agentPlan()">Reja tuzish</button><button style="' + AG_BTN + 'background:#2a2d35;color:#ddd" onclick="agentClose()">Yopish</button></div>');
 }
 async function agentPlan() {
   var cmd = (document.getElementById('agent-cmd') || {}).value || '';
   if (!cmd.trim()) { showToast('Buyruq yozing', 'warning'); return; }
   agentState.lastCmd = cmd;
-  agentModal('<b>⏳ Reja tuzilmoqda...</b><div style="opacity:.7;margin-top:8px">Aktiv reklamalar, matnlar va videolar o\'qilyapti, AI xabarlar yozyapti. Odatda 20–40 soniya.</div>');
+  agentModal('<b>⏳ Reja tuzilmoqda...</b><div style="opacity:.7;margin-top:8px">Aktiv reklamalar, matnlar va videolar o\'qilyapti, AI xabarlar yozyapti. Bu 30–90 soniya oladi.</div>');
   try {
-    await fbFreshToken();
     var plan = await apiCall('POST', '/agent/plan', { fbToken: state.fbToken, adAccountId: state.fbAccess.accId, command: cmd });
     agentState.plan = plan; agentRenderPlan();
   } catch (e) {
@@ -1477,37 +1097,12 @@ function agentRenderPlan() {
     '<div>Namuna: <b>' + esc(t.campaign) + '</b> / ' + esc(t.adset) + '</div>' +
     '<div>Maqsad: ' + esc(t.objective) + ' · optimizatsiya: ' + esc(t.optimization) + ' · tugma: ' + esc(t.cta || '—') + '</div>' +
     '<div style="opacity:.7">Auditoriya, sahifa va tugma shu guruhdan nusxalanadi. Uslub ' + (p.samplesUsed || 0) + ' ta aktiv matndan olindi.</div></div>' +
-    '<div style="margin:8px 0">Rejim: <b>' + (p.mode === 'golden' ? '🏆 Oltin nisbat (Hayot aka)' : 'Standart') + '</b></div>' + agentAudHtml(p) +
-    (p.cbo
-      ? '<div style="margin:8px 0"><b>Kunlik umumiy byudjet (' + esc(p.currency) + '):</b> <input id="ag-budget" type="number" min="1" step="any" value="' + esc(p.dailyBudget) + '" style="' + AG_INP + 'width:140px;display:inline-block"> <span style="opacity:.7;font-size:12px">kampaniya darajasida (CBO)</span></div>'
-      : '<div style="margin:8px 0"><b>Har guruhga kunlik (' + esc(p.currency) + '):</b> <input id="ag-per" type="number" min="1" step="any" value="' + esc(p.perAdset) + '" oninput="agentCalc()" style="' + AG_INP + 'width:110px;display:inline-block"> <span id="ag-calc" style="opacity:.8;font-size:13px"></span></div>') +
-    '<div style="margin-top:12px"><b>Videolar</b> <span style="opacity:.7;font-size:12px">(ko\'pi bilan 6 ta)</span></div><div>' + vhtml + '</div>' +
+    '<div style="margin:8px 0"><b>Kunlik umumiy byudjet (' + esc(p.currency) + '):</b> <input id="ag-budget" type="number" min="1" step="any" value="' + esc(p.dailyBudget) + '" style="' + AG_INP + 'width:140px;display:inline-block"> <span style="opacity:.7;font-size:12px">' + (p.cbo ? 'kampaniya darajasida (CBO)' : 'guruhlarga teng bo\'linadi') + '</span></div>' +
+    '<div style="margin-top:12px"><b>Videolar</b> <span style="opacity:.7;font-size:12px">(ko\'pi bilan 4 ta)</span></div><div>' + vhtml + '</div>' +
     agentFormHtml(p) +
-    '<div style="margin-top:12px"><b>Xabarlar</b> <span style="opacity:.7;font-size:12px">(' + (p.mode === 'golden' ? 'har auditoriyada har xabar alohida guruh' : 'har biri alohida guruh') + '; tahrirlash mumkin)</span></div>' + mhtml +
+    '<div style="margin-top:12px"><b>Xabarlar</b> <span style="opacity:.7;font-size:12px">(har biri alohida guruh; tahrirlash mumkin)</span></div>' + mhtml +
     '<div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><button style="' + AG_BTN + 'background:#00b894;color:#fff" onclick="agentLaunch()">✅ Kampaniyani yaratish (to\'xtatilgan)</button>' +
     '<button style="' + AG_BTN + 'background:#2a2d35;color:#ddd" onclick="agentOpen()">↩︎ Buyruqni o\'zgartirish</button></div>');
-  agentCalc();
-  document.querySelectorAll('.ag-aud,.ag-msg-on').forEach(function(x) { x.addEventListener('change', agentCalc); });
-}
-function agentAudHtml(p) {
-  if (p.mode !== 'golden') return '';
-  var a = (p.audiences || []).map(function(x) {
-    return '<label style="display:block;margin:4px 0;font-size:13px"><input type="checkbox" class="ag-aud" value="' + esc(x.key) + '" checked> <b>' + esc(x.label || x.key) + '</b>' +
-      (x.interests && x.interests.length ? ' <span style="opacity:.65">— ' + x.interests.map(esc).join(', ') + '</span>' : ' <span style="opacity:.65">— qiziqishsiz, keng</span>') + '</label>';
-  }).join('');
-  return '<div style="border:1px solid #3d3a6b;border-radius:10px;padding:10px;margin:8px 0"><b>👥 Auditoriyalar</b> <span style="opacity:.7;font-size:12px">(qiziqishlar Meta katalogidan haqiqiy ID bilan olindi)</span>' + a +
-    (p.audNote ? '<div style="color:#fdcb6e;font-size:12px">' + esc(p.audNote) + '</div>' : '') + '</div>';
-}
-function agentCounts() {
-  var p = agentState.plan || {};
-  var aud = p.mode === 'golden' ? document.querySelectorAll('.ag-aud:checked').length : 1;
-  var msg = document.querySelectorAll('.ag-msg-on:checked').length;
-  return { aud: aud, msg: msg, groups: aud * msg };
-}
-function agentCalc() {
-  var el = document.getElementById('ag-calc'); if (!el) return;
-  var c = agentCounts(), per = parseFloat((document.getElementById('ag-per') || {}).value) || 0;
-  el.innerHTML = '× ' + c.groups + ' guruh = <b>' + (Math.round(per * c.groups * 100) / 100) + ' ' + esc((agentState.plan || {}).currency || '') + '/kun</b>' + (c.groups > 30 ? ' <span style="color:#ff7675">(ko\'pi bilan 30 guruh)</span>' : '');
 }
 
 function agentFormHtml(p) {
@@ -1548,7 +1143,7 @@ async function agentLaunch() {
   var p = agentState.plan; if (!p) return;
   var videoIds = Array.prototype.slice.call(document.querySelectorAll('.ag-vid:checked')).map(function(x) { return x.value; });
   if (!videoIds.length) { showToast('Kamida 1 ta video tanlang', 'warning'); return; }
-  if (videoIds.length > 6) { showToast("Ko'pi bilan 6 ta video tanlang", 'warning'); return; }
+  if (videoIds.length > 4) { showToast("Ko'pi bilan 4 ta video tanlang", 'warning'); return; }
   var messages = [];
   document.querySelectorAll('.ag-msg-on').forEach(function(cb) {
     if (!cb.checked) return; var i = cb.getAttribute('data-i');
@@ -1556,16 +1151,10 @@ async function agentLaunch() {
   });
   if (!messages.length) { showToast('Kamida 1 ta xabar tanlang', 'warning'); return; }
   var budget = parseFloat((document.getElementById('ag-budget') || {}).value) || p.dailyBudget;
-  var per = parseFloat((document.getElementById('ag-per') || {}).value) || p.perAdset;
-  var audienceKeys = Array.prototype.slice.call(document.querySelectorAll('.ag-aud:checked')).map(function(x) { return x.value; });
-  if (p.mode === 'golden' && !audienceKeys.length) { showToast('Kamida 1 ta auditoriya tanlang', 'warning'); return; }
-  var groups = (p.mode === 'golden' ? audienceKeys.length : 1) * messages.length;
-  if (groups > 30) { showToast("Ko'pi bilan 30 guruh — auditoriya yoki xabarni kamaytiring", 'warning'); return; }
   var form = agentReadForm(); if (form === false) return;
-  agentModal('<b>⏳ Kampaniya yaratilmoqda...</b><div style="opacity:.7;margin-top:8px">' + groups + ' ta guruh × ' + videoIds.length + ' ta video. Kampaniya to\'xtatilgan holatda yaratiladi.</div>');
+  agentModal('<b>⏳ Kampaniya yaratilmoqda...</b><div style="opacity:.7;margin-top:8px">' + messages.length + ' ta guruh × ' + videoIds.length + ' ta video. Kampaniya to\'xtatilgan holatda yaratiladi.</div>');
   try {
-    await fbFreshToken();
-    var r = await apiCall('POST', '/agent/launch', { fbToken: state.fbToken, planId: p.planId, messages: messages, videoIds: videoIds, dailyBudget: budget, perAdset: per, audienceKeys: audienceKeys, form: form });
+    var r = await apiCall('POST', '/agent/launch', { fbToken: state.fbToken, planId: p.planId, messages: messages, videoIds: videoIds, dailyBudget: budget, form: form });
     agentState.result = r; agentRenderResult(r);
   } catch (e) {
     agentModal('<b>❌ Yaratilmadi</b><div style="margin:8px 0">' + esc(e.message) + '</div><button style="' + AG_BTN + 'background:#6c5ce7;color:#fff" onclick="agentRenderPlan()">Rejaga qaytish</button>');
@@ -1574,7 +1163,7 @@ async function agentLaunch() {
 function agentRenderResult(r) {
   var errs = (r.errors || []).length ? '<div style="margin-top:8px;color:#fdcb6e;font-size:13px"><b>Ogohlantirishlar:</b><br>' + r.errors.map(esc).join('<br>') + '</div>' : '';
   agentModal('<b style="font-size:17px">' + (r.ads ? '✅ Kampaniya tayyor (to\'xtatilgan)' : '⚠️ E\'lonlar yaratilmadi') + '</b>' +
-    '<div style="margin:8px 0">Guruhlar: ' + (r.adsets || 0) + ' · E\'lonlar: ' + (r.ads || 0) + (r.dailyBudget ? ' · Kunlik: ' + esc(r.dailyBudget) : '') + (r.formId ? ' · Yangi forma: ' + esc(r.formId) : '') + (r.relatedRemoved ? ' · Meta qo\'shgan ' + r.relatedRemoved + ' ta begona video o\'chirildi' : '') + '</div>' + errs +
+    '<div style="margin:8px 0">Guruhlar: ' + (r.adsets || 0) + ' · E\'lonlar: ' + (r.ads || 0) + (r.formId ? ' · Yangi forma: ' + esc(r.formId) : '') + '</div>' + errs +
     '<div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">' +
     (r.ads && r.campaignId ? '<button id="ag-act-btn" style="' + AG_BTN + 'background:#e17055;color:#fff" onclick="agentActivate()">▶️ Yoqish (pul sarflana boshlaydi)</button>' : '') +
     '<a href="' + esc(r.adsManager || '#') + '" target="_blank" style="' + AG_BTN + 'background:#2a2d35;color:#ddd;text-decoration:none">Ads Manager\'da ko\'rish</a>' +
@@ -1584,7 +1173,7 @@ async function agentActivate() {
   var r = agentState.result; if (!r || !r.campaignId) return;
   if (!confirm('Kampaniya yoqilsin? Reklama ishga tushadi va byudjet sarflana boshlaydi.')) return;
   var b = document.getElementById('ag-act-btn'); if (b) b.textContent = '⏳...';
-  try { await fbFreshToken(); await apiCall('POST', '/agent/activate', { fbToken: state.fbToken, campaignId: r.campaignId }); showToast('▶️ Kampaniya yoqildi'); if (b) { b.textContent = '✅ Yoqildi'; b.disabled = true; } }
+  try { await apiCall('POST', '/agent/activate', { fbToken: state.fbToken, campaignId: r.campaignId }); showToast('▶️ Kampaniya yoqildi'); if (b) { b.textContent = '✅ Yoqildi'; b.disabled = true; } }
   catch (e) { showToast(e.message, 'warning'); if (b) b.textContent = '▶️ Yoqish'; }
 }
 
@@ -1946,57 +1535,11 @@ function runAnalysis() {
 // ===== REAL AI (BACKEND LLM) =====
 // **bold** va qator uzilishlarini sodda HTML ga aylantiradi
 function mdLite(t) {
-  function inl(x) {
-    return x.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-      .replace(/`([^`]+)`/g, '$1')
-      .replace(/\*\*(.+?)\*\*/g, '<strong style="color:var(--white)">$1</strong>')
-      .replace(/__(.+?)__/g, '<strong style="color:var(--white)">$1</strong>')
-      .replace(/(^|[\s(«"])\*(?!\s)([^*\n]+?)\*(?=[\s).,!?:;»"]|$)/g, '$1<em>$2</em>')
-      .replace(/(^|[\s(«"])_(?!\s)([^_\n]+?)_(?=[\s).,!?:;»"]|$)/g, '$1<em style="color:var(--text3)">$2</em>');
-  }
-  var lines = String(t || '').replace(/\r/g, '').split('\n'), out = [], inCode = false, code = [], list = null;
-  function closeList() { if (list) { out.push('</' + list + '>'); list = null; } }
-  for (var k = 0; k < lines.length; k++) {
-    var raw = lines[k], l = raw.trim(), m;
-    if (/^```/.test(l)) {
-      if (inCode) { out.push('<div style="background:var(--bg3);border-radius:8px;padding:10px 12px;margin:6px 0;white-space:pre-wrap;font-size:13px">' + code.map(inl).join('<br>') + '</div>'); code = []; inCode = false; }
-      else { closeList(); inCode = true; }
-      continue;
-    }
-    if (inCode) { code.push(raw.replace(/\s+$/, '')); continue; }
-    if (!l) { closeList(); out.push('<div style="height:8px"></div>'); continue; }
-    if (/^(-{3,}|\*{3,}|_{3,})$/.test(l)) { closeList(); out.push('<hr style="border:none;border-top:1px solid var(--border);margin:12px 0">'); continue; }
-    if ((m = l.match(/^(#{1,6})\s+(.*)$/))) {
-      closeList();
-      var lv = m[1].length, fs = lv <= 1 ? 17 : lv === 2 ? 15.5 : 14.5;
-      out.push('<div style="font-weight:700;color:var(--white);font-size:' + fs + 'px;margin:' + (lv <= 2 ? 14 : 10) + 'px 0 6px">' + inl(m[2].replace(/\*\*/g, '')) + '</div>');
-      continue;
-    }
-    if ((m = l.match(/^>\s?(.*)$/))) {
-      closeList();
-      out.push('<div style="border-left:3px solid var(--primary-light);padding:4px 10px;margin:4px 0;color:var(--text)">' + inl(m[1]) + '</div>');
-      continue;
-    }
-    if ((m = l.match(/^[-*•]\s+(.*)$/))) {
-      if (list !== 'ul') { closeList(); out.push('<ul style="margin:4px 0 4px 18px;padding:0">'); list = 'ul'; }
-      out.push('<li style="margin:2px 0">' + inl(m[1]) + '</li>'); continue;
-    }
-    if ((m = l.match(/^(\d+)[.)]\s+(.*)$/))) {
-      if (list !== 'ol') { closeList(); out.push('<ol style="margin:4px 0 4px 20px;padding:0">'); list = 'ol'; }
-      out.push('<li style="margin:2px 0">' + inl(m[2]) + '</li>'); continue;
-    }
-    if (/^\|.*\|$/.test(l)) {
-      if (/^\|[\s:|-]+\|$/.test(l)) continue;
-      closeList();
-      out.push('<div style="display:flex;gap:10px;flex-wrap:wrap;padding:3px 0;border-bottom:1px solid var(--border)">' + l.slice(1, -1).split('|').map(function(c) { return '<span style="flex:1;min-width:80px">' + inl(c.trim()) + '</span>'; }).join('') + '</div>');
-      continue;
-    }
-    closeList();
-    out.push('<div style="margin:2px 0">' + inl(l) + '</div>');
-  }
-  if (inCode && code.length) out.push('<div style="background:var(--bg3);border-radius:8px;padding:10px 12px;margin:6px 0;white-space:pre-wrap;font-size:13px">' + code.map(inl).join('<br>') + '</div>');
-  closeList();
-  return out.join('');
+  return (t || '')
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/\*\*(.+?)\*\*/g, '<strong style="color:var(--white)">$1</strong>')
+    .replace(/\n/g, '<br>')
+    .replace(/(^|<br>)_(.+?)_(?=<br>|$)/g, '$1<em style="color:var(--text3)">$2</em>');
 }
 
 async function fetchAIStrategy(d) {
@@ -2583,5 +2126,140 @@ function getCreativeList(nisha,goal,count){var m=MASLOW[nisha]||{trigger:"Hook"}
 function getCampaignName(d){var dt=new Date().toISOString().slice(0,7),g=d.geo.includes("Toshkent shahri")?"TSH":"UZ",goal=d.goal.includes("konversiya")?"CONV":d.goal.includes("Lead")?"LEAD":"MSG";return (d.bizName||"BRAND")+"_"+g+"_"+goal+"_"+dt;}
 function getFunnelMetrics(d){var db=d.budget/30,cpm=d.geo.includes("Toshkent")?2.5:1.8,ctr=1.5,lpr=d.conversion;var imp=Math.round((db/cpm)*1000),cl=Math.round(imp*ctr/100),lds=Math.round(cl*lpr/100),cpc=cl>0?(db/cl).toFixed(2):"0",cpl=lds>0?(db/lds).toFixed(2):"0";return{impressions:imp,clicks:cl,leads:lds,cpc:cpc,cpl_calc:cpl,cpm:cpm,voronka:[{bosqich:"Impressions",qiymat:imp.toLocaleString(),desc:"CPM: $"+cpm},{bosqich:"Clicks",qiymat:cl.toLocaleString(),desc:"CTR: "+ctr+"%"},{bosqich:"Landing",qiymat:cl.toLocaleString(),desc:"Click=Visit"},{bosqich:"Leads",qiymat:lds.toLocaleString(),desc:"LPR: "+lpr+"%"+(lpr<2?" ⚠️":" ✅")},{bosqich:"CPL",qiymat:"$"+cpl,desc:"Maqsad: $"+d.cpa+" "+(parseFloat(cpl)<=d.cpa?"✅":"⚠️")}]};}
 document.addEventListener("DOMContentLoaded",function(){var sd=document.getElementById("start-date");if(sd)sd.value=new Date().toISOString().split("T")[0];loadFacebookSDK();});
+
+// ===== NAZORAT MARKAZI (agent_ops) =====
+function nzAct() {
+  if (!state.fbToken || !state.fbAccess || !state.fbAccess.accId) { showToast('Avval Facebook bilan ulanib, akkaunt tanlang', 'warning'); return null; }
+  var el = document.getElementById('nz-act'); if (el) el.textContent = state.fbAccess.accId;
+  return state.fbAccess.accId;
+}
+function nzVal(id) { var e = document.getElementById(id); return e ? e.value.trim() : ''; }
+function nzSet(id, v) { var e = document.getElementById(id); if (e) e.value = (v == null ? '' : v); }
+var nzLast = null;
+async function nzLoadSettings() {
+  var act = nzAct(); if (!act) return;
+  try {
+    var s = (await apiCall('GET', '/agent/settings?act=' + encodeURIComponent(act))).settings;
+    nzSet('nz-name', s.name); nzSet('nz-client', s.client ? '1' : '0'); nzSet('nz-cpl-pause', s.cpl_pause); nzSet('nz-cpl-dup', s.cpl_dup);
+    nzSet('nz-dup-budget', s.dup_budget); nzSet('nz-max', s.max_daily_budget); nzSet('nz-goal', s.lead_goal); nzSet('nz-goal-since', s.goal_since);
+    nzSet('nz-blacklist', (s.blacklist || []).join('\n')); nzSet('nz-faq', s.faq);
+    showToast('⚙️ Sozlamalar yuklandi');
+  } catch (e) { showToast(e.message, 'warning'); }
+}
+async function nzSaveSettings() {
+  var act = nzAct(); if (!act) return;
+  try {
+    await apiCall('PUT', '/agent/settings', { act: act, name: nzVal('nz-name'), client: nzVal('nz-client') === '1',
+      cpl_pause: +nzVal('nz-cpl-pause'), cpl_dup: +nzVal('nz-cpl-dup'), dup_budget: +nzVal('nz-dup-budget'), max_daily_budget: +nzVal('nz-max'),
+      lead_goal: nzVal('nz-goal'), goal_since: nzVal('nz-goal-since'),
+      blacklist: nzVal('nz-blacklist').split(/[\s,;]+/).filter(Boolean), faq: nzVal('nz-faq') });
+    showToast('💾 Saqlandi');
+  } catch (e) { showToast(e.message, 'warning'); }
+}
+function nzFmt(x) { return x == null ? '—' : (isFinite(x) ? (+x).toFixed(2) : '∞'); }
+async function nzMonitor() {
+  var act = nzAct(); if (!act) return;
+  var box = document.getElementById('nz-monitor'); box.innerHTML = '<div class="loading"><div class="spinner"></div>Tekshirilmoqda…</div>';
+  try {
+    var m = await apiCall('POST', '/agent/monitor', { fbToken: state.fbToken, act: act }); nzLast = m;
+    var h = '<div class="metrics-grid"><div class="metric-card"><div class="metric-value">' + nzFmt(m.today.spend) + '</div><div class="metric-label">Bugun sarf (' + esc(m.currency) + ')</div></div>' +
+      '<div class="metric-card"><div class="metric-value">' + m.today.results + '</div><div class="metric-label">Bugun natija</div></div>' +
+      '<div class="metric-card"><div class="metric-value">' + nzFmt(m.today.cpl) + '</div><div class="metric-label">Bugun CPL</div></div>' +
+      (m.goal ? '<div class="metric-card"><div class="metric-value">' + m.goal.got + '/' + m.goal.target + '</div><div class="metric-label">Maqsad (qoldi ' + m.goal.left + ')</div></div>' : '') + '</div>';
+    (m.alerts || []).forEach(function(a) { h += '<div class="badge badge-danger" style="margin-bottom:8px">⚠️ ' + esc(a) + '</div><br>'; });
+    var icons = { pause: '⏸ Pauza', duplicate: '➕ Dublikat', creative: '🎬 Kreativ almashtirish', analyze: '🔎 Tahlil' };
+    if ((m.suggestions || []).length) {
+      h += '<div class="table-wrap mt-16"><table><tr><th></th><th>Taklif</th><th>Guruh</th><th>Sabab</th></tr>';
+      m.suggestions.forEach(function(s, i) {
+        var can = s.type === 'pause' || s.type === 'duplicate';
+        h += '<tr><td>' + (can ? '<input type="checkbox" class="nz-sg" data-i="' + i + '">' : '') + '</td><td>' + icons[s.type] + '</td><td>' + esc(s.name) + '</td><td>' + esc(s.reason) + '</td></tr>';
+      });
+      h += '</table></div><div class="flex gap-10 mt-16" style="flex-wrap:wrap"><button class="btn btn-accent btn-sm" onclick="nzApply(\'pause\')">⏸ Belgilanganlarni pauza</button><button class="btn btn-success btn-sm" onclick="nzApply(\'duplicate\')">➕ Belgilanganlarni dublikat (PAUSED)</button></div>';
+    } else h += '<div class="text-sm">✅ Hozircha taklif yo\'q — qoidalar bo\'yicha hammasi joyida.</div>';
+    h += '<div class="table-wrap mt-16"><table><tr><th>Guruh</th><th>Bugun</th><th>Kecha</th><th>4 kun CPL</th><th>Belgi</th></tr>';
+    m.adsets.forEach(function(a) { h += '<tr><td>' + esc(a.name) + '</td><td>' + nzFmt(a.today.spend) + ' / ' + a.today.results + '</td><td>' + nzFmt(a.yesterday.spend) + ' / ' + a.yesterday.results + '</td><td>' + nzFmt(a.cpl4) + '</td><td>' + esc(a.flags.join(', ')) + '</td></tr>'; });
+    box.innerHTML = h + '</table></div>';
+  } catch (e) { box.innerHTML = '<div class="badge badge-danger">' + esc(e.message) + '</div>'; }
+}
+async function nzApply(type) {
+  var act = nzAct(); if (!act || !nzLast) return;
+  var ids = [].slice.call(document.querySelectorAll('.nz-sg:checked')).map(function(c) { return nzLast.suggestions[+c.dataset.i]; }).filter(function(s) { return s.type === type; }).map(function(s) { return s.adsetId; });
+  if (!ids.length) { showToast('Bu turdagi taklifni belgilang', 'warning'); return; }
+  var msg = (type === 'pause' ? ids.length + ' ta guruh pauza qilinadi.' : ids.length + ' ta guruh dublikat qilinadi (PAUSED, LEAD_GENERATION).') + ' Tasdiqlaysizmi?';
+  if (!window.confirm(msg)) return;
+  try {
+    var r = await apiCall('POST', '/agent/' + type, { fbToken: state.fbToken, act: act, adsetIds: ids, confirm: true });
+    var ok = r.results.filter(function(x) { return x.ok; });
+    var out = document.getElementById('nz-monitor');
+    var h = '<div class="ai-block"><div class="ai-block-title">' + (type === 'pause' ? '⏸ Pauza natijasi' : '➕ Dublikat natijasi') + '</div>';
+    r.results.forEach(function(x) {
+      h += '<div class="text-sm">' + (x.ok ? '✅ ' : '❌ ') + esc(x.name || x.id) + (x.error ? ' — ' + esc(x.error) : '') + (x.ads != null ? ' · ' + x.ads + ' ta reklama' : '') + (x.skipped && x.skipped.length ? ' · qora ro\'yxat sabab o\'tkazildi: ' + esc(x.skipped.join(', ')) : '') +
+        (x.newAdsetId ? ' <button class="btn btn-success btn-sm" onclick="nzActivate(\'' + x.newAdsetId + '\', this)">▶️ Yoqish</button>' : '') + '</div>';
+    });
+    out.insertAdjacentHTML('afterbegin', h + '</div>');
+    showToast(ok.length + ' ta bajarildi');
+  } catch (e) { showToast(e.message, 'warning'); }
+}
+async function nzActivate(id, btn) {
+  if (!window.confirm('Guruh yoqiladi va pul sarflana boshlaydi. Tasdiqlaysizmi?')) return;
+  try { var r = await apiCall('POST', '/agent/activate-adset', { fbToken: state.fbToken, adsetIds: [id] }); if (r.results[0].ok) { btn.textContent = '✅ Yoqildi'; btn.disabled = true; } else showToast(r.results[0].error, 'warning'); }
+  catch (e) { showToast(e.message, 'warning'); }
+}
+async function nzLoadLog() {
+  var box = document.getElementById('nz-monitor');
+  try {
+    var r = await apiCall('GET', '/agent/log');
+    var h = '<div class="flex gap-10" style="margin-bottom:10px"><button class="btn btn-outline btn-sm" onclick="nzUndo()">↩️ Oxirgi harakatni qaytarish</button></div><div class="table-wrap"><table><tr><th>#</th><th>Vaqt</th><th>Harakat</th><th>Obyekt</th><th></th></tr>';
+    r.log.forEach(function(l) { h += '<tr><td>' + l.id + '</td><td>' + esc(String(l.created_at).replace('T', ' ').slice(0, 16)) + '</td><td>' + esc(l.action) + '</td><td>' + esc(l.object_id || '') + '</td><td>' + (l.undone ? 'qaytarilgan' : '') + '</td></tr>'; });
+    box.innerHTML = h + '</table></div>';
+  } catch (e) { showToast(e.message, 'warning'); }
+}
+async function nzUndo() {
+  if (!state.fbToken) { showToast('Facebook ulanmagan', 'warning'); return; }
+  if (!window.confirm('Oxirgi harakat (pauza / dublikat / yaratish) bekor qilinadi. Tasdiqlaysizmi?')) return;
+  try { var r = await apiCall('POST', '/agent/undo', { fbToken: state.fbToken }); showToast('↩️ Qaytarildi: ' + r.action + ' ' + r.objectId); nzLoadLog(); }
+  catch (e) { showToast(e.message, 'warning'); }
+}
+function nzRenderIb(list) {
+  var h = '<label>Savol tugmalari va avtojavoblar (4 tagacha)</label>';
+  for (var i = 0; i < 4; i++) { var x = list[i] || {}; h += '<div class="flex gap-10" style="margin-bottom:6px"><input class="nz-ibq" style="width:35%" placeholder="Tugma ' + (i + 1) + '" value="' + esc(x.title || '') + '"><input class="nz-iba" style="width:65%" placeholder="Avtojavob" value="' + esc(x.response || '') + '"></div>'; }
+  document.getElementById('nz-ib').innerHTML = h;
+}
+async function nzDraft() {
+  var act = nzAct(); if (!act) return;
+  try {
+    var r = await apiCall('POST', '/agent/welcome-draft', { fbToken: state.fbToken, act: act, topic: nzVal('nz-topic') });
+    nzSet('nz-greeting', r.draft.greeting); nzRenderIb(r.draft.ice_breakers || []);
+    showToast('✍️ Qoralama tayyor — tekshirib tahrirlang');
+  } catch (e) { showToast(e.message, 'warning'); }
+}
+async function nzCreateMsgAd() {
+  var act = nzAct(); if (!act) return;
+  var q = [].slice.call(document.querySelectorAll('.nz-ibq')), a = [].slice.call(document.querySelectorAll('.nz-iba'));
+  var ib = q.map(function(e, i) { return { title: e.value.trim(), response: (a[i] ? a[i].value.trim() : '') }; }).filter(function(x) { return x.title; });
+  if (!window.confirm('Direct reklama PAUSED holatda yaratiladi (pul sarflanmaydi). Davom etamizmi?')) return;
+  var out = document.getElementById('nz-msg-out'); out.textContent = 'Yaratilmoqda…';
+  try {
+    var r = await apiCall('POST', '/agent/message-ad', { fbToken: state.fbToken, act: act, pageId: state.fbAccess.pageId, igUserId: nzVal('nz-ig'), videoId: nzVal('nz-video'),
+      body: nzVal('nz-body'), greeting: nzVal('nz-greeting'), iceBreakers: ib, dailyBudget: +nzVal('nz-mbudget'), ageMin: nzVal('nz-agemin'), ageMax: nzVal('nz-agemax'), name: nzVal('nz-topic') });
+    out.innerHTML = '✅ Yaratildi (PAUSED). Kampaniya: ' + esc(r.campaignId) + ' <button class="btn btn-success btn-sm" onclick="nzActivateCamp(\'' + r.campaignId + '\', this)">▶️ Yoqish</button>';
+  } catch (e) { out.innerHTML = '<span class="badge badge-danger">' + esc(e.message) + '</span>'; }
+}
+async function nzActivateCamp(id, btn) {
+  if (!window.confirm('Kampaniya yoqiladi va pul sarflana boshlaydi. Tasdiqlaysizmi?')) return;
+  try { await apiCall('POST', '/agent/activate', { fbToken: state.fbToken, campaignId: id }); btn.textContent = '✅ Yoqildi'; btn.disabled = true; }
+  catch (e) { showToast(e.message, 'warning'); }
+}
+async function nzSaveTg(enabled) {
+  try {
+    var acts = nzVal('nz-acts').split(/[\s,;]+/).filter(Boolean);
+    if (!acts.length && state.fbAccess && state.fbAccess.accId) acts = [state.fbAccess.accId];
+    var r = await apiCall('POST', '/agent/telegram', { chatId: nzVal('nz-chat'), fbToken: state.fbToken || undefined, acts: acts, enabled: enabled });
+    showToast(enabled ? '📨 Telegram hisobot yoqildi' : '⏸ Telegram hisobot o\'chirildi');
+    if (!r.bot) showToast('Diqqat: serverda TELEGRAM_BOT_TOKEN hali qo\'yilmagan', 'warning');
+  } catch (e) { showToast(e.message, 'warning'); }
+}
+async function nzTestTg() { try { await apiCall('POST', '/agent/telegram/test', {}); showToast('📤 Yuborildi — Telegram\'ni tekshiring'); } catch (e) { showToast(e.message, 'warning'); } }
+document.addEventListener('DOMContentLoaded', function() { try { nzRenderIb([]); } catch (e) {} });
 </script>
 </body>
