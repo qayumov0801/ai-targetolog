@@ -1162,16 +1162,35 @@ async function agentLaunch() {
 }
 function agentRenderResult(r) {
   var errs = (r.errors || []).length ? '<div style="margin-top:8px;color:#fdcb6e;font-size:13px"><b>Ogohlantirishlar:</b><br>' + r.errors.map(esc).join('<br>') + '</div>' : '';
-  agentModal('<b style="font-size:17px">' + (r.ads ? '✅ Kampaniya tayyor (to\'xtatilgan)' : '⚠️ E\'lonlar yaratilmadi') + '</b>' +
-    '<div style="margin:8px 0">Guruhlar: ' + (r.adsets || 0) + ' · E\'lonlar: ' + (r.ads || 0) + (r.formId ? ' · Yangi forma: ' + esc(r.formId) : '') + '</div>' + errs +
+  agentModal('<b style="font-size:17px">' + (r.ads ? '✅ Reklama tayyor — hozir to\'xtatilgan' : '⚠️ E\'lonlar yaratilmadi') + '</b>' +
+    infoCard(r.summary, [['Guruhlar', r.adsets || 0], ['E\'lonlar', r.ads || 0], ['Yangi forma', r.formId || '']]) + errs +
     '<div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">' +
-    (r.ads && r.campaignId ? '<button id="ag-act-btn" style="' + AG_BTN + 'background:#e17055;color:#fff" onclick="agentActivate()">▶️ Yoqish (pul sarflana boshlaydi)</button>' : '') +
+    (r.ads && r.campaignId ? '<button id="ag-act-btn" style="' + AG_BTN + 'background:#00b894;color:#fff;font-size:15px;padding:12px 22px" onclick="agentActivate()">▶️ Yoqish</button>' : '') +
     '<a href="' + esc(r.adsManager || '#') + '" target="_blank" style="' + AG_BTN + 'background:#2a2d35;color:#ddd;text-decoration:none">Ads Manager\'da ko\'rish</a>' +
     '<button style="' + AG_BTN + 'background:#2a2d35;color:#ddd" onclick="agentClose()">Yopish</button></div>');
 }
+// Qilingan ish bo'yicha ma'lumot kartasi (agent, Direct reklama, dublikat uchun umumiy)
+function infoCard(sm, extra) {
+  if (!sm && !(extra || []).length) return '';
+  var row = function(k, v) { return (v === '' || v == null || (Array.isArray(v) && !v.length)) ? '' : '<tr><td style="opacity:.65;padding:4px 10px 4px 0;vertical-align:top;white-space:nowrap">' + k + '</td><td style="padding:4px 0">' + v + '</td></tr>'; };
+  sm = sm || {};
+  var h = '<table style="width:100%;margin:10px 0;font-size:13px;border-collapse:collapse">' +
+    row('Kampaniya', esc(sm.campaign)) + row('Maqsad', esc([sm.objective, sm.optimization, sm.destination].filter(Boolean).join(' · '))) +
+    row('Kunlik byudjet', sm.dailyBudget != null ? esc(sm.dailyBudget + ' ' + (sm.currency || '')) + (sm.cbo ? ' (kampaniya darajasida)' : '') : '') +
+    row('Auditoriya', esc([(sm.age && sm.age[0] ? sm.age[0] + '–' + (sm.age[1] || '65+') + ' yosh' : ''), (sm.geo || []).join(', ')].filter(Boolean).join(' · '))) +
+    row('Tugma (CTA)', esc(sm.cta || '')) + row('Namuna guruh', esc(sm.template || ''));
+  (extra || []).forEach(function(x) { h += row(x[0], esc(x[1])); });
+  if (sm.messages && sm.messages.length) h += row('Matnlar', sm.messages.map(function(m, i) { return '<div style="margin-bottom:4px"><b>#' + (i + 1) + (m.angle ? ' ' + esc(m.angle) : '') + ':</b> ' + esc(m.title || '') + ' — <span style="opacity:.75">' + esc(m.preview) + '…</span></div>'; }).join(''));
+  if (sm.videos && sm.videos.length) h += row('Videolar', sm.videos.map(function(v) { return (v.picture ? '<img src="' + esc(v.picture) + '" style="width:44px;height:44px;object-fit:cover;border-radius:6px;margin:0 4px 4px 0;vertical-align:middle">' : '') + '<span style="font-size:12px;opacity:.75">' + esc(v.title || v.id) + '</span>'; }).join('<br>'));
+  if (sm.video) h += row('Video', esc(sm.video));
+  if (sm.preview && !sm.messages) h += row('Matn', esc(sm.preview) + '…');
+  if (sm.greeting) h += row('Salomlashish', esc(sm.greeting));
+  if (sm.iceBreakers && sm.iceBreakers.length) h += row('Tugmalar', esc(sm.iceBreakers.join(' · ')));
+  if (sm.checks) h += row('Tekshiruv', sm.checks.map(function(c) { return '✅ ' + esc(c); }).join('<br>'));
+  return h + '</table>';
+}
 async function agentActivate() {
   var r = agentState.result; if (!r || !r.campaignId) return;
-  if (!confirm('Kampaniya yoqilsin? Reklama ishga tushadi va byudjet sarflana boshlaydi.')) return;
   var b = document.getElementById('ag-act-btn'); if (b) b.textContent = '⏳...';
   try { await apiCall('POST', '/agent/activate', { fbToken: state.fbToken, campaignId: r.campaignId }); showToast('▶️ Kampaniya yoqildi'); if (b) { b.textContent = '✅ Yoqildi'; b.disabled = true; } }
   catch (e) { showToast(e.message, 'warning'); if (b) b.textContent = '▶️ Yoqish'; }
@@ -2193,17 +2212,24 @@ async function nzApply(type) {
     var out = document.getElementById('nz-monitor');
     var h = '<div class="ai-block"><div class="ai-block-title">' + (type === 'pause' ? '⏸ Pauza natijasi' : '➕ Dublikat natijasi') + '</div>';
     r.results.forEach(function(x) {
-      h += '<div class="text-sm">' + (x.ok ? '✅ ' : '❌ ') + esc(x.name || x.id) + (x.error ? ' — ' + esc(x.error) : '') + (x.ads != null ? ' · ' + x.ads + ' ta reklama' : '') + (x.skipped && x.skipped.length ? ' · qora ro\'yxat sabab o\'tkazildi: ' + esc(x.skipped.join(', ')) : '') +
-        (x.newAdsetId ? ' <button class="btn btn-success btn-sm" onclick="nzActivate(\'' + x.newAdsetId + '\', this)">▶️ Yoqish</button>' : '') + '</div>';
+      h += '<div class="text-sm" style="margin-bottom:8px">' + (x.ok ? '✅ ' : '❌ ') + '<b>' + esc(x.name || x.id) + '</b>' + (x.error ? ' — ' + esc(x.error) : '') +
+        (x.newAdsetId ? '<br>Manba: ' + esc(x.source) + ' · ' + esc(x.optimization) + ' · ' + x.dailyBudget + ' ' + esc(x.currency) + '/kun · ' + x.ads + ' ta reklama nusxalandi' +
+          (x.skipped && x.skipped.length ? '<br>Qora ro\'yxat sabab o\'tkazildi: ' + esc(x.skipped.join(', ')) : '') + (x.errors && x.errors.length ? '<br>⚠️ ' + esc(x.errors.join('; ')) : '') : '') + '</div>';
     });
+    var newIds = ok.map(function(x) { return x.newAdsetId; }).filter(Boolean);
+    if (newIds.length) h += '<div class="text-xs" style="margin:6px 0">✅ Meta auto-yaxshilashlari o\'chiq · Status: PAUSED — pul sarflanmayapti</div><button class="btn btn-success mt-16" onclick="nzActivate(' + esc(JSON.stringify(newIds)) + ', this)">▶️ Yoqish</button>';
     out.insertAdjacentHTML('afterbegin', h + '</div>');
     showToast(ok.length + ' ta bajarildi');
   } catch (e) { showToast(e.message, 'warning'); }
 }
-async function nzActivate(id, btn) {
-  if (!window.confirm('Guruh yoqiladi va pul sarflana boshlaydi. Tasdiqlaysizmi?')) return;
-  try { var r = await apiCall('POST', '/agent/activate-adset', { fbToken: state.fbToken, adsetIds: [id] }); if (r.results[0].ok) { btn.textContent = '✅ Yoqildi'; btn.disabled = true; } else showToast(r.results[0].error, 'warning'); }
-  catch (e) { showToast(e.message, 'warning'); }
+async function nzActivate(ids, btn) {
+  ids = Array.isArray(ids) ? ids : [ids]; btn.textContent = '⏳...'; btn.disabled = true;
+  try {
+    var r = await apiCall('POST', '/agent/activate-adset', { fbToken: state.fbToken, adsetIds: ids });
+    var bad = r.results.filter(function(x) { return !x.ok; });
+    if (!bad.length) { btn.textContent = '✅ Yoqildi (' + ids.length + ')'; showToast('▶️ Reklama aktiv'); }
+    else { btn.disabled = false; btn.textContent = '▶️ Yoqish'; showToast(bad.map(function(x) { return x.error; }).join('; '), 'warning'); }
+  } catch (e) { btn.disabled = false; btn.textContent = '▶️ Yoqish'; showToast(e.message, 'warning'); }
 }
 async function nzLoadLog() {
   var box = document.getElementById('nz-monitor');
@@ -2237,18 +2263,18 @@ async function nzCreateMsgAd() {
   var act = nzAct(); if (!act) return;
   var q = [].slice.call(document.querySelectorAll('.nz-ibq')), a = [].slice.call(document.querySelectorAll('.nz-iba'));
   var ib = q.map(function(e, i) { return { title: e.value.trim(), response: (a[i] ? a[i].value.trim() : '') }; }).filter(function(x) { return x.title; });
-  if (!window.confirm('Direct reklama PAUSED holatda yaratiladi (pul sarflanmaydi). Davom etamizmi?')) return;
   var out = document.getElementById('nz-msg-out'); out.textContent = 'Yaratilmoqda…';
   try {
     var r = await apiCall('POST', '/agent/message-ad', { fbToken: state.fbToken, act: act, pageId: state.fbAccess.pageId, igUserId: nzVal('nz-ig'), videoId: nzVal('nz-video'),
       body: nzVal('nz-body'), greeting: nzVal('nz-greeting'), iceBreakers: ib, dailyBudget: +nzVal('nz-mbudget'), ageMin: nzVal('nz-agemin'), ageMax: nzVal('nz-agemax'), name: nzVal('nz-topic') });
-    out.innerHTML = '✅ Yaratildi (PAUSED). Kampaniya: ' + esc(r.campaignId) + ' <button class="btn btn-success btn-sm" onclick="nzActivateCamp(\'' + r.campaignId + '\', this)">▶️ Yoqish</button>';
+    out.innerHTML = '<div class="ai-block"><div class="ai-block-title">✅ Direct reklama tayyor — hozir to\'xtatilgan</div>' + infoCard(r.summary, [['Kampaniya ID', r.campaignId]]) +
+      '<button class="btn btn-success" onclick="nzActivateCamp(\'' + r.campaignId + '\', this)">▶️ Yoqish</button></div>';
   } catch (e) { out.innerHTML = '<span class="badge badge-danger">' + esc(e.message) + '</span>'; }
 }
 async function nzActivateCamp(id, btn) {
-  if (!window.confirm('Kampaniya yoqiladi va pul sarflana boshlaydi. Tasdiqlaysizmi?')) return;
-  try { await apiCall('POST', '/agent/activate', { fbToken: state.fbToken, campaignId: id }); btn.textContent = '✅ Yoqildi'; btn.disabled = true; }
-  catch (e) { showToast(e.message, 'warning'); }
+  btn.textContent = '⏳...'; btn.disabled = true;
+  try { await apiCall('POST', '/agent/activate', { fbToken: state.fbToken, campaignId: id }); btn.textContent = '✅ Yoqildi'; showToast('▶️ Reklama aktiv'); }
+  catch (e) { btn.disabled = false; btn.textContent = '▶️ Yoqish'; showToast(e.message, 'warning'); }
 }
 async function nzSaveTg(enabled) {
   try {
