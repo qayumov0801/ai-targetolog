@@ -5,6 +5,49 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI Targetolog — Energiya AI</title>
 <style>:root{--primary:#6C3CE1;--primary-light:#8B5CF6;--primary-dark:#4C1D95;--accent:#F59E0B;--success:#10B981;--danger:#EF4444;--warning:#F59E0B;--bg:#0F0A1E;--bg2:#1A1035;--bg3:#251848;--card:#1E1540;--border:#2D1F5E;--text:#E2D9FF;--text2:#9B8EC4;--text3:#6B5E9C;--white:#ffffff;}*{box-sizing:border-box;margin:0;padding:0;}body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}.header{background:linear-gradient(135deg,var(--primary-dark),var(--bg2));border-bottom:1px solid var(--border);padding:16px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;}.logo{display:flex;align-items:center;gap:10px;}.logo-icon{width:36px;height:36px;background:linear-gradient(135deg,var(--primary),var(--accent));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;}.logo-text{font-weight:700;font-size:18px;color:var(--white);}.logo-sub{font-size:11px;color:var(--text2);}.header-actions{display:flex;gap:10px;align-items:center;}.beta-badge{background:var(--accent);color:#1a1a1a;font-size:11px;font-weight:700;padding:3px 8px;border-radius:20px;}.feedback-btn{background:transparent;border:1px solid var(--primary-light);color:var(--primary-light);padding:7px 14px;border-radius:8px;cursor:pointer;font-size:13px;transition:all .2s;}.feedback-btn:hover{background:var(--primary);color:white;}.steps-nav{background:var(--bg2);border-bottom:1px solid var(--border);padding:0 24px;display:flex;overflow-x:auto;gap:0;}.step-tab{padding:14px 20px;font-size:13px;color:var(--text3);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;display:flex;align-items:center;gap:8px;transition:all .2s;}.step-tab:hover{color:var(--text2);}.step-tab.active{color:var(--primary-light);border-bottom-color:var(--primary-light);}.step-tab.completed{color:var(--success);}.step-num{width:20px;height:20px;border-radius:50%;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;}.step-tab.active .step-num{background:var(--primary);color:white;}.step-tab.completed .step-num{background:var(--success);color:white;}.main{padding:24px;max-width:900px;margin:0 auto;}.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:24px;margin-bottom:20px;}.card-title{font-size:16px;font-weight:700;color:var(--white);margin-bottom:6px;display:flex;align-items:center;gap:8px;}.card-sub{font-size:13px;color:var(--text2);margin-bottom:20px;}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}.form-group{display:flex;flex-direction:column;gap:6px;}.form-group.full{grid-column:1 / -1;}label{font-size:13px;color:var(--text2);font-weight:500;}input,select,textarea{background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:10px 14px;border-radius:8px;font-size:14px;outline:none;transition:border .2s;font-family:inherit;}input:focus,select:focus,textarea:focus{border-color:var(--primary-light);}input::placeholder,textarea::placeholder{color:var(--text3);}select option{background:var(--bg3);}textarea{resize:vertical;min-height:80px;}.btn{padding:11px 22px;border-radius:9px;border:none;cursor:pointer;font-size:14px;font-weight:600;transition:all .2s;display:inline-flex;align-items:center;gap:8px;}.btn-primary{background:var(--primary);color:white;}.btn-primary:hover{background:var(--primary-light);transform:translateY(-1px);}.btn-success{background:var(--success);color:white;}.btn-outline{background:transparent;border:1px solid var(--border);color:var(--text);}.btn-outline:hover{border-color:var(--primary-light);color:var(--primary-light);}.btn-accent{background:var(--accent);color:#1a1a1a;}.btn-sm{padding:7px 14px;font-size:12px;}.ai-block{background:linear-gradient(135deg,rgba(108,60,225,0.15),rgba(79,46,139,0.1));border:1px solid rgba(108,60,225,0.4);border-radius:12px;padding:20px;margin-bottom:16px;}.ai-block-title{font-size:13px;font-weight:700;color:var(--primary-light);margin-bottom:12px;display:flex;align-items:center;gap:6px;}.metrics-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:20px;}.metric-card{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:16px;text-align:center;}.metric-value{font-size:24px;font-weight:800;color:var(--white);}.metric-label{font-size:12px;color:var(--text2);margin-top:4px;}.metric-change{font-size:12px;margin-top:6px;}.metric-change.up{color:var(--success);}.metric-change.down{color:var(--danger);}.table-wrap{overflow-x:auto;border-radius:10px;border:1px solid var(--border);}table{width:100%;border-collapse:collapse;font-size:13px;}th{background:var(--bg3);padding:10px 14px;text-align:left;color:var(--text2);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.5px;}td{padding:10px 14px;border-top:1px solid var(--border);color:var(--text);}tr:hover td{background:rgba(108,60,225,0.05);}.scenario-card{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:12px;}.scenario-num{font-size:11px;color:var(--accent);font-weight:700;margin-bottom:6px;}.scenario-title{font-size:15px;font-weight:700;color:var(--white);margin-bottom:8px;}.scenario-text{font-size:13px;color:var(--text2);line-height:1.6;}.feedback-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}.tag{padding:5px 12px;border-radius:20px;font-size:12px;cursor:pointer;border:1px solid var(--border);color:var(--text2);transition:all .2s;}.tag:hover,.tag.selected{background:var(--primary);border-color:var(--primary);color:white;}.progress-bar{background:var(--bg3);border-radius:10px;height:6px;overflow:hidden;margin-top:8px;}.progress-fill{height:100%;border-radius:10px;background:linear-gradient(90deg,var(--primary),var(--primary-light));transition:width .5s;}.badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:600;}.badge-success{background:rgba(16,185,129,0.15);color:var(--success);}.badge-warning{background:rgba(245,158,11,0.15);color:var(--warning);}.badge-danger{background:rgba(239,68,68,0.15);color:var(--danger);}.badge-info{background:rgba(108,60,225,0.15);color:var(--primary-light);}.dot{width:6px;height:6px;border-radius:50%;background:currentColor;}.report-day{border-left:3px solid var(--primary);padding-left:16px;margin-bottom:20px;}.report-date{font-size:12px;color:var(--text3);margin-bottom:8px;}.report-title{font-size:15px;font-weight:700;color:var(--white);margin-bottom:12px;}.loading{display:flex;align-items:center;justify-content:center;gap:12px;padding:40px;color:var(--text2);flex-direction:column;}.spinner{width:36px;height:36px;border:3px solid var(--border);border-top-color:var(--primary-light);border-radius:50%;animation:spin 1s linear infinite;}@keyframes spin{to{transform:rotate(360deg);}}.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:200;align-items:center;justify-content:center;padding:20px;}.modal-overlay.open{display:flex;}.modal{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px;max-width:500px;width:100%;}.modal-title{font-size:18px;font-weight:700;color:var(--white);margin-bottom:8px;}.modal-sub{font-size:13px;color:var(--text2);margin-bottom:20px;}.modal-footer{display:flex;gap:10px;justify-content:flex-end;margin-top:20px;}.toast{position:fixed;bottom:24px;right:24px;background:var(--success);color:white;padding:12px 20px;border-radius:10px;font-size:14px;font-weight:600;z-index:300;transform:translateY(100px);opacity:0;transition:all .3s;}.toast.show{transform:translateY(0);opacity:1;}.page{display:none;}.page.active{display:block;}.creative-item{display:flex;align-items:flex-start;gap:12px;padding:12px;background:var(--bg3);border-radius:8px;margin-bottom:8px;}.creative-num{background:var(--primary);color:white;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;margin-top:1px;}.creative-text{font-size:13px;color:var(--text);line-height:1.5;}.creative-type{font-size:11px;color:var(--accent);font-weight:700;margin-bottom:3px;}.divider{height:1px;background:var(--border);margin:20px 0;}.flex{display:flex;}.gap-10{gap:10px;}.mt-16{margin-top:16px;}.text-sm{font-size:13px;color:var(--text2);}.text-xs{font-size:12px;color:var(--text3);}.font-bold{font-weight:700;color:var(--white);}@media (max-width:640px){.form-grid{grid-template-columns:1fr;}.main{padding:14px;}.metrics-grid{grid-template-columns:1fr 1fr;gap:10px;}.header{padding:12px 14px;}.logo-icon{width:32px;height:32px;font-size:16px;}.logo-text{font-size:15px;}.logo-sub{font-size:10px;}.beta-badge{font-size:10px;padding:2px 6px;}.feedback-btn{padding:6px 10px;font-size:12px;}.steps-nav{padding:0 6px;}.step-tab{padding:11px 12px;font-size:12px;gap:6px;}.card{padding:16px;border-radius:12px;margin-bottom:14px;}.card-title{font-size:15px;}.card-sub{font-size:12px;margin-bottom:14px;}.ai-block{padding:14px;}.metric-value{font-size:20px;}.metric-card{padding:12px;}.btn{padding:10px 16px;font-size:13px;}.auth-screen,.onboard-screen,.tg-screen,.modal-overlay{padding:16px;}.auth-box{padding:28px 20px;border-radius:16px;}.auth-title{font-size:21px;}.auth-logo{font-size:40px;}.onboard-box{padding:26px 20px;}.onboard-q{font-size:19px;}.onboard-sub{margin-bottom:22px;}.onboard-btn{padding:16px 10px;font-size:14px;}.tg-box{padding:28px 20px;}.tg-icon{font-size:52px;}.tg-title{font-size:19px;}.modal{padding:20px;}.modal-title{font-size:16px;}th,td{padding:8px 10px;font-size:12px;}.scenario-card{padding:14px;}.toast{left:16px;right:16px;bottom:16px;text-align:center;}}@media (max-width:380px){.metrics-grid{grid-template-columns:1fr;}.onboard-btns{flex-direction:column;}}.hidden{display:none !important;}.auth-screen{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:999;}.auth-screen.hidden{display:none;}.auth-box{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:40px 36px;width:100%;max-width:420px;text-align:center;}.auth-logo{font-size:48px;margin-bottom:12px;}.auth-title{font-size:24px;font-weight:800;color:var(--white);margin-bottom:6px;}.auth-sub{font-size:14px;color:var(--text2);margin-bottom:28px;}.auth-btn{width:100%;padding:14px;border-radius:12px;border:none;font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:all .2s;margin-bottom:12px;}.auth-btn-google{background:#fff;color:#1a1a1a;}.auth-btn-google:hover{background:#f0f0f0;}.auth-btn-phone{background:var(--primary);color:#fff;}.auth-btn-phone:hover{background:var(--primary-light);}.auth-divider{display:flex;align-items:center;gap:12px;margin:16px 0;color:var(--text3);font-size:13px;}.auth-divider::before,.auth-divider::after{content:'';flex:1;height:1px;background:var(--border);}.auth-phone-form{display:none;}.auth-phone-form.show{display:block;}.auth-input{width:100%;padding:12px 16px;background:var(--bg3);border:1px solid var(--border);border-radius:10px;color:var(--white);font-size:15px;margin-bottom:12px;outline:none;}.auth-input:focus{border-color:var(--primary-light);}.auth-skip{font-size:12px;color:var(--text3);cursor:pointer;margin-top:8px;}.auth-skip:hover{color:var(--text2);}.onboard-screen{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:998;}.onboard-screen.hidden{display:none;}.onboard-box{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:44px 36px;width:100%;max-width:480px;text-align:center;}.onboard-step{font-size:12px;color:var(--text3);margin-bottom:16px;letter-spacing:1px;}.onboard-q{font-size:22px;font-weight:800;color:var(--white);margin-bottom:10px;line-height:1.4;}.onboard-sub{font-size:14px;color:var(--text2);margin-bottom:32px;}.onboard-btns{display:flex;gap:14px;}.onboard-btn{flex:1;padding:18px 12px;border-radius:14px;border:2px solid var(--border);background:var(--bg3);color:var(--white);font-size:16px;font-weight:700;cursor:pointer;transition:all .2s;}.onboard-btn:hover{border-color:var(--primary-light);background:var(--bg2);}.onboard-btn.yes{border-color:var(--success);}.onboard-btn.yes:hover{background:rgba(16,185,129,0.1);}.onboard-btn.no{border-color:var(--danger);}.onboard-btn.no:hover{background:rgba(239,68,68,0.08);}.tg-screen{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:997;}.tg-screen.hidden{display:none;}.tg-box{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:44px 36px;width:100%;max-width:420px;text-align:center;}.tg-icon{font-size:64px;margin-bottom:16px;}.tg-title{font-size:22px;font-weight:800;color:var(--white);margin-bottom:10px;}.tg-text{font-size:14px;color:var(--text2);margin-bottom:28px;line-height:1.6;}.tg-btn{display:inline-flex;align-items:center;gap:10px;background:#229ED9;color:white;padding:14px 28px;border-radius:12px;font-size:15px;font-weight:700;text-decoration:none;border:none;cursor:pointer;transition:all .2s;}.tg-btn:hover{background:#1a8bc4;}.tg-back{font-size:12px;color:var(--text3);cursor:pointer;margin-top:16px;display:block;}.tg-back:hover{color:var(--text2);}@keyframes spin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}.loading-step{font-size:12px;color:var(--text2);padding:5px 0;border-bottom:1px solid var(--border);}.loading-step:last-child{border-bottom:none;}.loading-step.done{color:var(--success);}.loading-step.done::before{content:"✅ ";}.loading-step.active{color:var(--primary-light);}</style>
+<style>
+#home{display:none;max-width:760px;margin:0 auto;padding:16px 14px 90px}
+#home .h-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+#home .h-title{font-size:20px;font-weight:800;color:var(--white)}
+#home .h-sub{font-size:12px;color:var(--text3)}
+#home .h-icon{background:var(--bg3);border:1px solid var(--border);color:var(--text);border-radius:10px;width:40px;height:40px;font-size:18px;cursor:pointer}
+#home .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px;scrollbar-width:none}
+#home .chip{flex:0 0 auto;display:flex;align-items:center;gap:7px;background:var(--bg3);border:1px solid var(--border);color:var(--text2);padding:8px 13px;border-radius:20px;font-size:13px;cursor:pointer;white-space:nowrap}
+#home .chip.on{border-color:var(--primary-light);color:var(--white);background:var(--card)}
+#home .dot{width:8px;height:8px;border-radius:50%;background:var(--text3)}
+#home .dot.green{background:var(--success)}#home .dot.yellow{background:var(--warning)}#home .dot.red{background:var(--danger)}
+#home .ask{display:flex;gap:8px;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:6px 6px 6px 14px;align-items:center}
+#home .ask input{flex:1;background:transparent;border:0;padding:10px 0;font-size:15px;color:var(--white)}
+#home .ask button{background:var(--primary);border:0;color:#fff;border-radius:10px;width:44px;height:40px;font-size:18px;cursor:pointer}
+#home .quick{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 16px}
+#home .quick span{font-size:12px;padding:7px 12px;border-radius:16px;border:1px solid var(--border);color:var(--text2);cursor:pointer}
+#home .quick span:hover{border-color:var(--primary-light);color:var(--white)}
+#home .box{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:14px}
+#home .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+#home .num{background:var(--bg3);border-radius:12px;padding:12px;text-align:center}
+#home .num b{display:block;font-size:22px;color:var(--white)}
+#home .num small{font-size:11px;color:var(--text3)}
+#home .delta{font-size:11px}
+#home .up{color:var(--danger)}#home .down{color:var(--success)}
+#home .summary{font-size:14px;line-height:1.6;color:var(--text)}
+#home .bar{height:8px;background:var(--bg3);border-radius:6px;overflow:hidden;margin-top:6px}
+#home .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--primary),var(--success))}
+#home .sg{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--border)}
+#home .sg:first-of-type{border-top:0}
+#home .sg .ic{font-size:22px;line-height:1}
+#home .sg .t{font-weight:700;color:var(--white);font-size:14px}
+#home .sg .r{font-size:12px;color:var(--text2);margin:2px 0}
+#home .sg .w{font-size:12px;color:var(--text3)}
+#home .sg button{margin-top:8px}
+#home .bubble{background:var(--bg3);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;margin-top:12px;white-space:pre-wrap}
+#home .muted{font-size:12px;color:var(--text3)}
+#home details summary{cursor:pointer;color:var(--text2);font-size:13px}
+#home .links{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+#home .links a{font-size:12px;color:var(--text3);cursor:pointer;text-decoration:underline}
+#home .skel{height:14px;background:var(--bg3);border-radius:6px;margin:8px 0;animation:hpulse 1.2s infinite}
+@keyframes hpulse{50%{opacity:.4}}
+.toast{z-index:10001}
+</style>
 </head>
 <body>
 
@@ -665,6 +708,31 @@
  </div>
 </div>
 
+<div id="home">
+ <div class="h-top">
+  <div><div class="h-title">Bugun</div><div class="h-sub" id="h-time">—</div></div>
+  <div style="display:flex;gap:8px"><button class="h-icon" title="Yangilash" onclick="homeLoad(true)">↻</button><button class="h-icon" title="Sozlamalar" onclick="homeSettings()">⚙️</button></div>
+ </div>
+ <div id="h-connect" class="box" style="display:none;text-align:center">
+  <div style="font-size:15px;color:var(--white);margin-bottom:6px">Reklama akkauntlaringizni ulang</div>
+  <div class="muted" style="margin-bottom:12px">Bir marta ulaysiz — keyin sayt ochilishi bilan hammasi tayyor turadi.</div>
+  <button class="btn btn-primary" style="background:#1877F2" onclick="homeConnect()">Facebook bilan ulash</button>
+ </div>
+ <div id="h-main" style="display:none">
+  <div class="chips" id="h-chips"></div>
+  <div class="ask"><input id="h-ask" placeholder="Nima qilay? Masalan: qimmatlarini o'chir" onkeydown="if(event.key==='Enter')homeAsk()"><button onclick="homeAsk()">➤</button></div>
+  <div class="quick">
+   <span onclick="homeLoad(true)">🔎 Tekshir</span>
+   <span onclick="homeCreate()">✨ Yangi reklama</span>
+   <span onclick="homeDirect()">💬 Direct reklama</span>
+   <span onclick="homeReport()">📊 Hamma loyihalar</span>
+  </div>
+  <div id="h-answer"></div>
+  <div id="h-card"></div>
+ </div>
+ <div class="links"><a onclick="homeToWizard()">Yangi loyiha strategiyasi (boshlovchi rejimi)</a><a onclick="homeSettings()">Nazorat va sozlamalar</a></div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
@@ -964,7 +1032,7 @@ function skipAuth() {
 
 function onboardYes() {
  document.getElementById('onboard-screen').classList.add('hidden');
- document.getElementById('access-screen').classList.remove('hidden');
+ homeOpen();
 }
 
 // O'tkazib yuborish — to'g'ridan-to'g'ri ilovaga
@@ -1497,6 +1565,7 @@ async function fetchPrevReview(a, run) {
 
 
 function onboardNo() {
+ localStorage.setItem('at_mode', 'new');
  // Yangi boshlovchi — to'g'ridan-to'g'ri ilovaga (hech qanday to'siqsiz)
  document.getElementById('onboard-screen').classList.add('hidden');
  showMainApp();
@@ -2287,5 +2356,195 @@ async function nzSaveTg(enabled) {
 }
 async function nzTestTg() { try { await apiCall('POST', '/agent/telegram/test', {}); showToast('📤 Yuborildi — Telegram\'ni tekshiring'); } catch (e) { showToast(e.message, 'warning'); } }
 document.addEventListener('DOMContentLoaded', function() { try { nzRenderIb([]); } catch (e) {} });
+
+// ===== BOSH SAHIFA ("Bugun") — sodda yuz, kuchli miya =====
+var home = { accounts: [], data: {}, act: null, loading: false };
+function homeShow() {
+  ['auth-screen', 'onboard-screen', 'access-screen', 'analysis-prev-screen', 'tg-screen'].forEach(function(id) { var e = document.getElementById(id); if (e) e.classList.add('hidden'); });
+  document.getElementById('main-header').style.display = 'none';
+  document.getElementById('main-steps').style.display = 'none';
+  document.getElementById('main-content').style.display = 'none';
+  var f = document.getElementById('agent-fab'); if (f) f.style.display = 'none';
+  document.getElementById('home').style.display = 'block';
+}
+function homeOpen() {
+  localStorage.setItem('at_mode', 'pro');
+  homeShow();
+  if (state.fbToken && home.accounts.length) { homeLoad(); return; }
+  document.getElementById('h-connect').style.display = 'block';
+  document.getElementById('h-main').style.display = 'none';
+  if (typeof FB !== 'undefined' && FB_READY) FB.getLoginStatus(function(r) { if (r && r.status === 'connected') homeAfterLogin(r.authResponse.accessToken); });
+}
+function homeConnect() {
+  if (typeof FB === 'undefined' || !FB_READY) { showToast('Facebook yuklanmoqda, bir soniya kuting', 'warning'); return; }
+  FB.login(function(resp) {
+    if (resp && resp.authResponse) homeAfterLogin(resp.authResponse.accessToken);
+    else showToast('Ulanish bekor qilindi', 'warning');
+  }, { scope: 'ads_read,ads_management,business_management,pages_show_list,pages_manage_ads,pages_read_engagement,leads_retrieval' });
+}
+function homeAfterLogin(token) {
+  state.fbToken = token;
+  document.getElementById('h-connect').style.display = 'none';
+  document.getElementById('h-main').style.display = 'block';
+  document.getElementById('h-card').innerHTML = '<div class="box"><div class="skel" style="width:60%"></div><div class="skel"></div><div class="skel" style="width:80%"></div></div>';
+  FB.api('/me/accounts', { fields: 'name,id', limit: 100 }, function(pr) { state.fbPages = (pr && pr.data) || []; homeSetAccess(); });
+  FB.api('/me/adaccounts', { fields: 'name,account_id,account_status,business{name,id}', limit: 100 }, function(r) {
+    var list = ((r && r.data) || []).filter(function(a) { return a.account_status === 1; });
+    if (!list.length) { document.getElementById('h-card').innerHTML = '<div class="box">Aktiv reklama akkaunti topilmadi.</div>'; return; }
+    home.accounts = list.slice(0, 12).map(function(a) { return { act: 'act_' + a.account_id, name: a.name || ('act_' + a.account_id), bm: a.business ? a.business.id : '' }; });
+    var last = localStorage.getItem('at_act');
+    home.act = home.accounts.some(function(a) { return a.act === last; }) ? last : home.accounts[0].act;
+    homeSetAccess(); agentInit(); var f = document.getElementById('agent-fab'); if (f) f.style.display = 'none';
+    homeLoad();
+  });
+}
+function homeSetAccess() {
+  if (!home.act) return;
+  var a = home.accounts.find(function(x) { return x.act === home.act; }) || {};
+  var p = (state.fbPages || [])[0] || {};
+  state.fbAccess = { accId: home.act, bmId: a.bm || '', pageName: p.name || a.name || '', pageId: p.id || '' };
+}
+async function homeLoad(fresh) {
+  if (!state.fbToken || !home.accounts.length) { homeOpen(); return; }
+  if (home.loading) return; home.loading = true;
+  homeChips();
+  if (fresh || !home.data[home.act]) document.getElementById('h-card').innerHTML = '<div class="box"><div class="skel" style="width:60%"></div><div class="skel"></div><div class="skel" style="width:80%"></div><div class="muted" style="margin-top:8px">Barcha akkauntlar tekshirilmoqda…</div></div>';
+  try {
+    var r = await apiCall('POST', '/agent/overview', { fbToken: state.fbToken, acts: home.accounts.map(function(a) { return a.act; }), fresh: !!fresh });
+    (r.accounts || []).forEach(function(d) { if (d) home.data[d.act] = d; });
+    // Bugun pul sarflanayotgan akkauntlar oldinga
+    home.accounts.sort(function(a, b) { var x = home.data[a.act], y = home.data[b.act]; return ((y && y.today ? y.today.spend : -1) - (x && x.today ? x.today.spend : -1)); });
+    document.getElementById('h-time').textContent = 'Yangilandi: ' + new Date().toLocaleTimeString('uz-UZ', { hour: '2-digit', minute: '2-digit' });
+  } catch (e) { showToast(e.message, 'warning'); }
+  home.loading = false;
+  homeChips(); homeRender();
+}
+function homeChips() {
+  document.getElementById('h-chips').innerHTML = home.accounts.map(function(a) {
+    var d = home.data[a.act] || {};
+    return '<div class="chip' + (a.act === home.act ? ' on' : '') + '" onclick="homePick(\'' + a.act + '\')"><span class="dot ' + (d.status || '') + '"></span>' + esc(d.name || a.name) + '</div>';
+  }).join('');
+}
+function homePick(act) { home.act = act; localStorage.setItem('at_act', act); homeSetAccess(); document.getElementById('h-answer').innerHTML = ''; homeChips(); homeRender(); }
+function hMoney(v, cur) { return v == null ? '—' : (+v).toFixed(2) + (cur === 'USD' ? '$' : ' ' + (cur || '')); }
+function hDelta(t, y, lowerIsBetter) {
+  if (t == null || y == null || !y) return '';
+  var p = Math.round((t - y) / y * 100); if (!p) return '<div class="delta muted">kechagidek</div>';
+  var bad = lowerIsBetter ? p > 0 : p < 0, cls = lowerIsBetter === undefined ? 'muted' : (bad ? 'up' : 'down');
+  return '<div class="delta ' + cls + '">' + (p > 0 ? '▲' : '▼') + Math.abs(p) + '% kechaga</div>';
+}
+var H_ICON = { pause: '⏸', duplicate: '➕', creative: '🎬', analyze: '🔎' };
+var H_TITLE = { pause: 'Pul yeyapti', duplicate: 'Ko\'paytirishga tayyor', creative: 'Kreativ charchadi', analyze: 'Bugun qimmatlashdi' };
+function homeRender() {
+  var d = home.data[home.act], el = document.getElementById('h-card');
+  if (!d) { el.innerHTML = '<div class="box muted">Ma\'lumot yo\'q</div>'; return; }
+  if (d.error) { el.innerHTML = '<div class="box"><b>' + esc(d.act) + '</b><div class="muted" style="margin-top:6px">' + esc(d.error) + '</div></div>'; return; }
+  var c = d.currency, h = '<div class="box"><div style="display:flex;justify-content:space-between;align-items:center"><div class="font-bold">' + esc(d.name) + '</div><span class="badge ' + ({ green: 'badge-success', yellow: 'badge-warning', red: 'badge-danger' }[d.status] || 'badge-info') + '">' + ({ green: 'Joyida', yellow: 'E\'tibor', red: 'Harakat kerak', grey: 'Aktiv emas' }[d.status] || '') + '</span></div>' +
+    '<div class="nums"><div class="num"><b>' + hMoney(d.today.spend, c) + '</b><small>Sarf</small>' + hDelta(d.today.spend, d.yesterday.spend) + '</div>' +
+    '<div class="num"><b>' + d.today.results + '</b><small>Natija</small></div>' +
+    '<div class="num"><b>' + hMoney(d.today.cpl, c) + '</b><small>CPL</small>' + hDelta(d.today.cpl, d.yesterday.cpl, true) + '</div></div>' +
+    '<div class="summary">' + esc(d.summary) + '</div>';
+  if (d.goal) { var p = Math.min(100, Math.round(d.goal.got / d.goal.target * 100)); h += '<div style="margin-top:12px" class="muted">Maqsad: ' + d.goal.got + ' / ' + d.goal.target + ' lid · kuniga ~' + d.goal.perDay + '</div><div class="bar"><i style="width:' + p + '%"></i></div>'; }
+  (d.alerts || []).forEach(function(a) { h += '<div class="badge badge-danger" style="margin-top:10px">⚠️ ' + esc(a) + '</div>'; });
+  h += '</div>';
+  if ((d.suggestions || []).length) {
+    h += '<div class="box"><div class="font-bold" style="margin-bottom:4px">Takliflar</div>';
+    d.suggestions.forEach(function(s, i) {
+      var btn = s.type === 'pause' ? '<button class="btn btn-accent btn-sm" onclick="homeAct(' + i + ', this)">⏸ Pauza qilish</button>'
+        : s.type === 'duplicate' ? '<button class="btn btn-success btn-sm" onclick="homeAct(' + i + ', this)">➕ Dublikat tayyorla</button>'
+        : s.type === 'creative' ? '<button class="btn btn-outline btn-sm" onclick="homeAct(' + i + ', this)">🎬 Yangi kreativlar bilan reklama yig\'</button>' : '';
+      h += '<div class="sg"><div class="ic">' + H_ICON[s.type] + '</div><div style="flex:1"><div class="t">' + H_TITLE[s.type] + ': ' + esc(s.name) + '</div><div class="r">' + esc(s.reason) + '</div><div class="w">💡 ' + esc(s.why || '') + '</div>' + btn + '<div class="h-res"></div></div></div>';
+    });
+    h += '</div>';
+  }
+  if ((d.adsets || []).length) {
+    h += '<div class="box"><details><summary>Aktiv guruhlar (' + d.adsets.length + ')</summary><div class="table-wrap" style="margin-top:10px"><table><tr><th>Guruh</th><th>Bugun</th><th>Kecha</th><th>4 kun CPL</th></tr>';
+    d.adsets.forEach(function(a) { h += '<tr><td>' + esc(a.name) + '</td><td>' + hMoney(a.today.spend, c) + ' · ' + a.today.results + '</td><td>' + hMoney(a.yesterday.spend, c) + ' · ' + a.yesterday.results + '</td><td>' + hMoney(a.cpl4, c) + '</td></tr>'; });
+    h += '</table></div></details><div class="muted" style="margin-top:8px">Chegaralar: pauza > ' + hMoney(d.thresholds.cpl_pause, c) + ', dublikat ≤ ' + hMoney(d.thresholds.cpl_dup, c) + ' — ' + esc(d.thresholds.source) + '</div></div>';
+  }
+  el.innerHTML = h;
+}
+// Bir tugma — bir harakat. Pauza darhol bajariladi va "Qaytarish" taklif qilinadi.
+async function homeAct(i, btn) {
+  var d = home.data[home.act], s = d.suggestions[i], res = btn.parentNode.querySelector('.h-res');
+  if (s.type === 'creative') { homeCreate('"' + s.name + '" guruhidagi auditoriya uchun oxirgi yuklangan videolardan yangi reklama yig\', aktiv reklamalarim uslubida'); return; }
+  btn.disabled = true; btn.textContent = '⏳...';
+  try {
+    if (s.type === 'pause') {
+      var r = await apiCall('POST', '/agent/pause', { fbToken: state.fbToken, act: home.act, adsetIds: [s.adsetId], confirm: true });
+      var x = r.results[0]; if (!x.ok) throw new Error(x.error);
+      btn.textContent = '✅ Pauzada';
+      res.innerHTML = '<div class="muted" style="margin-top:6px">To\'xtatildi. <a style="color:var(--primary-light);cursor:pointer" onclick="homeUndo(' + x.logId + ', this)">↩️ Qaytarish</a></div>';
+    } else if (s.type === 'duplicate') {
+      var r2 = await apiCall('POST', '/agent/duplicate', { fbToken: state.fbToken, act: home.act, adsetIds: [s.adsetId], confirm: true });
+      var y = r2.results[0]; if (!y.ok) throw new Error(y.error);
+      btn.style.display = 'none';
+      res.innerHTML = '<div class="bubble">✅ Tayyor — hozir to\'xtatilgan<br>' + esc(y.name) + '<br>' + esc(y.optimization) + ' · ' + y.dailyBudget + ' ' + esc(y.currency) + '/kun · ' + y.ads + ' ta reklama' + (y.skipped && y.skipped.length ? '<br>Qora ro\'yxat sabab o\'tkazildi: ' + esc(y.skipped.join(', ')) : '') + '<br>✅ Meta auto-yaxshilashlari o\'chiq<br><button class="btn btn-success btn-sm" style="margin-top:8px" onclick="nzActivate([\'' + y.newAdsetId + '\'], this)">▶️ Yoqish</button></div>';
+    }
+  } catch (e) { btn.disabled = false; btn.textContent = 'Qayta urinish'; showToast(e.message, 'warning'); }
+}
+async function homeUndo(logId, a) {
+  try { await apiCall('POST', '/agent/undo', { fbToken: state.fbToken, logId: logId }); a.parentNode.textContent = '↩️ Qaytarildi — guruh yana aktiv'; }
+  catch (e) { showToast(e.message, 'warning'); }
+}
+function homeCreate(cmd) {
+  if (!state.fbToken) { homeOpen(); return; }
+  agentOpen();
+  var t = document.getElementById('agent-cmd'); if (t && cmd) { t.value = cmd; }
+}
+function homeDirect() { homeSettings(); setTimeout(function() { var e = document.getElementById('nz-topic'); if (e) e.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 200); }
+function homeSettings() {
+  document.getElementById('home').style.display = 'none';
+  showMainApp(); goStep(6); try { nzAct() && nzLoadSettings(); } catch (e) {}
+  if (!document.getElementById('h-back')) {
+    var b = document.createElement('button'); b.id = 'h-back'; b.className = 'btn btn-outline btn-sm'; b.textContent = '← Bugun';
+    b.style.cssText = 'position:fixed;left:14px;bottom:16px;z-index:9998;background:var(--card)';
+    b.onclick = function() { b.remove(); homeShow(); homeRender(); };
+    document.body.appendChild(b);
+  }
+}
+function homeToWizard() { localStorage.setItem('at_mode', 'new'); document.getElementById('home').style.display = 'none'; showMainApp(); goStep(1); }
+function homeReport() {
+  var rows = home.accounts.map(function(a) { var d = home.data[a.act] || {}; return '<div class="sg"><div class="ic"><span class="dot ' + (d.status || '') + '" style="display:inline-block;width:10px;height:10px"></span></div><div style="flex:1"><div class="t" style="cursor:pointer" onclick="homePick(\'' + a.act + '\')">' + esc(d.name || a.name) + '</div><div class="r">' + esc(d.summary || d.error || '—') + '</div></div></div>'; }).join('');
+  document.getElementById('h-answer').innerHTML = '<div class="box"><div class="font-bold">Hamma loyihalar</div>' + rows + '</div>';
+}
+async function homeAsk() {
+  var inp = document.getElementById('h-ask'), text = inp.value.trim(); if (!text) return;
+  var out = document.getElementById('h-answer');
+  out.innerHTML = '<div class="bubble">⏳ O\'ylayapman…</div>';
+  try {
+    var r = await apiCall('POST', '/agent/ask', { fbToken: state.fbToken, act: home.act, text: text });
+    inp.value = '';
+    if (r.intent === 'create') { out.innerHTML = ''; homeCreate(r.command); setTimeout(function() { try { agentPlan(); } catch (e) {} }, 50); return; }
+    if (r.intent === 'direct') { out.innerHTML = ''; homeDirect(); return; }
+    if (r.intent === 'report') { homeReport(); return; }
+    if (r.intent === 'check') { out.innerHTML = ''; homeLoad(true); return; }
+    if (r.intent === 'pause' || r.intent === 'duplicate') {
+      var ids = (r.items || []).map(function(x) { return x.id; });
+      var list = (r.items || []).map(function(x) { return '• ' + esc(x.name) + ' — 4 kun CPL ' + hMoney(x.cpl4, (home.data[home.act] || {}).currency); }).join('<br>');
+      out.innerHTML = '<div class="bubble">' + esc(r.reply) + (list ? '<br>' + list + '<br><button class="btn ' + (r.intent === 'pause' ? 'btn-accent' : 'btn-success') + ' btn-sm" style="margin-top:8px" onclick="homeBulk(\'' + r.intent + '\', ' + esc(JSON.stringify(ids)) + ', this)">' + (r.intent === 'pause' ? '⏸ Pauza qilish' : '➕ Dublikat tayyorla') + '</button><div class="h-res"></div>' : '') + '</div>';
+      return;
+    }
+    out.innerHTML = '<div class="bubble">' + esc(r.reply || '—') + '</div>';
+  } catch (e) { out.innerHTML = '<div class="bubble">' + esc(e.message) + '</div>'; }
+}
+async function homeBulk(type, ids, btn) {
+  btn.disabled = true; btn.textContent = '⏳...';
+  try {
+    var r = await apiCall('POST', '/agent/' + type, { fbToken: state.fbToken, act: home.act, adsetIds: ids, confirm: true });
+    var ok = r.results.filter(function(x) { return x.ok; }), res = btn.parentNode.querySelector('.h-res');
+    btn.textContent = '✅ ' + ok.length + ' ta bajarildi';
+    if (type === 'pause') res.innerHTML = ok.map(function(x) { return '<div class="muted">' + esc(x.name) + ' to\'xtatildi. <a style="color:var(--primary-light);cursor:pointer" onclick="homeUndo(' + x.logId + ', this)">↩️ Qaytarish</a></div>'; }).join('');
+    else { var nid = ok.map(function(x) { return x.newAdsetId; }); res.innerHTML = ok.map(function(x) { return '<div class="muted">' + esc(x.name) + ' · ' + x.dailyBudget + ' ' + esc(x.currency) + '/kun · ' + x.ads + ' ta reklama (PAUSED)</div>'; }).join('') + (nid.length ? '<button class="btn btn-success btn-sm" style="margin-top:8px" onclick="nzActivate(' + esc(JSON.stringify(nid)) + ', this)">▶️ Yoqish</button>' : ''); }
+    r.results.filter(function(x) { return !x.ok; }).forEach(function(x) { showToast(x.error, 'warning'); });
+  } catch (e) { btn.disabled = false; btn.textContent = 'Qayta urinish'; showToast(e.message, 'warning'); }
+}
+// Tajribali foydalanuvchi saytni ochsa — to'g'ridan-to'g'ri "Bugun"
+(function homeBoot() {
+  var go = function() { if (localStorage.getItem(TOKEN_KEY) && localStorage.getItem('at_mode') === 'pro') homeOpen(); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function() { setTimeout(go, 0); }); else setTimeout(go, 0);
+  var wait = setInterval(function() { if (FB_READY) { clearInterval(wait); if (document.getElementById('home').style.display === 'block' && !state.fbToken) FB.getLoginStatus(function(r) { if (r && r.status === 'connected') homeAfterLogin(r.authResponse.accessToken); }); } }, 300);
+  setTimeout(function() { clearInterval(wait); }, 20000);
+})();
 </script>
 </body>
